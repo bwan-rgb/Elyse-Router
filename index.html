@@ -1,57 +1,69 @@
 <!DOCTYPE html>
 <html lang="rw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elyse Router - Booster Global Core</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6fbf6;color:#111}
-header{background:#fff;padding:14px;text-align:center;border-bottom:3px solid #0a7a3a;position:sticky;top:0;z-index:10}
-.logo-wrap{position:relative;width:120px;height:120px;margin:0 auto}
-.logo-svg{width:100px;height:100px;margin-top:10px}
-.orbit{position:absolute;inset:0;border:2px solid #c97b2d;border-radius:50%;animation:spin 9s linear infinite}
-.star{position:absolute;top:-2px;left:50%;font-size:24px;transform:translateX(-50%)}
-@keyframes spin{to{transform:rotate(360deg)}}
-#dayBadge{display:inline-block;background:#d4a017;color:#fff;padding:7px 16px;border-radius:20px;font-weight:800;margin-top:8px}
-.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-.tools button{border:2px solid #0a7a3a;background:#fff;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-.tools button.active{background:#0a7a3a;color:#fff}
-#chat{max-width:720px;margin:0 auto;padding:14px;padding-bottom:120px}
-.msg{background:#fff;padding:13px 15px;border-radius:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.msg.me{background:#0a7a3a;color:#fff;text-align:right}
-.inyange{font-size:36px;display:inline-block;animation:fly 1.6s ease-in-out infinite}
-@keyframes fly{0%{transform:translateX(-22px) translateY(0) rotate(-8deg)}50%{transform:translateX(22px) translateY(-12px) rotate(8deg)}100%{transform:translateX(-22px) translateY(0) rotate(-8deg)}}
-#box{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;display:flex;gap:8px;border-top:1px solid #ddd}
-#box input{flex:1;padding:13px;border-radius:25px;border:2px solid #0a7a3a;outline:none}
-#box button{background:#0a7a3a;color:#fff;border:0;padding:13px 18px;border-radius:25px;font-weight:800}
-small{color:#666}
-</style></head>
-<body>
-<header>
-<div class="logo-wrap"><div class="orbit"><div class="star">⭐</div></div>
-<!-- LOGO YOSE IMBERE - Booster Global Core - Icyatsi + Izahabu + Umuringa - Nta file ikenewe -->
-<svg class="logo-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a7a3a"/><circle cx="50" cy="50" r="42" fill="none" stroke="#d4a017" stroke-width="3"/><path d="M50 18 L68 38 L50 58 L32 38 Z" fill="#d4a017"/><circle cx="50" cy="38" r="7" fill="#00e676"/><path d="M20 60 Q35 75 50 60 Q65 75 80 60" fill="none" stroke="#d4a017" stroke-width="4" stroke-linecap="round"/><path d="M18 50 Q30 62 42 50 Q50 58 58 50 Q70 62 82 50" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></svg>
+<title>Elyse Router - Final - Booster Global Core</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6fbf6;color:#111}
+header{background:#fff;padding:12px;text-align:center;border-bottom:3px solid #0a7a3a;position:sticky;top:0;z-index:20}
+.logo-wrap{position:relative;width:100px;height:100px;margin:0 auto}.logo-svg{width:82px;height:82px;margin-top:9px}
+.orbit{position:absolute;inset:0;border:2px solid #c97b2d;border-radius:50%;animation:spin 9s linear infinite}.star{position:absolute;top:-2px;left:50%;font-size:20px;transform:translateX(-50%)}@keyframes spin{to{transform:rotate(360deg)}}
+#dayBadge{display:inline-block;background:#d4a017;color:#fff;padding:6px 14px;border-radius:20px;font-weight:800;margin-top:6px}
+#notifBar{display:none;background:#0a7a3a;color:#fff;padding:10px;text-align:center;font-weight:700;position:sticky;top:0;z-index:30}
+#notifBar button{background:#fff;color:#0a7a3a;border:0;padding:5px 10px;border-radius:12px;margin-left:8px;font-weight:800}
+#authBox{max-width:420px;margin:20px auto;background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
+#authBox input{width:100%;padding:12px;margin:6px 0;border:2px solid #ddd;border-radius:12px}#authBox button{width:100%;padding:12px;background:#0a7a3a;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:6px}#authBox .ghost{background:#eee;color:#111}
+#main{display:none}#topBar{display:flex;gap:6px;justify-content:center;padding:8px;flex-wrap:wrap}#topBar button,#topBar label{background:#111;color:#fff;border:0;padding:9px 13px;border-radius:20px;font-weight:700;cursor:pointer}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}.tools button{border:2px solid #0a7a3a;background:#fff;padding:9px 13px;border-radius:20px;font-weight:800;cursor:pointer}.tools button.active{background:#0a7a3a;color:#fff}
+#chat{max-width:720px;margin:0 auto;padding:12px;padding-bottom:180px}.msg{background:#fff;padding:12px 14px;border-radius:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}.msg.me{background:#0a7a3a;color:#fff;text-align:right}
+.inyange{font-size:32px;display:inline-block;animation:fly 1.6s ease-in-out infinite}@keyframes fly{0%{transform:translateX(-20px)}50%{transform:translateX(20px) translateY(-10px)}100%{transform:translateX(-20px)}}
+#box{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;display:flex;gap:6px;border-top:1px solid #ddd}#box input{flex:1;padding:12px;border-radius:25px;border:2px solid #0a7a3a;outline:none}#box button{background:#0a7a3a;color:#fff;border:0;padding:12px 14px;border-radius:25px;font-weight:800}
+#admin{max-width:720px;margin:0 auto;padding:12px;display:none;background:#fff3cd;border:2px solid #d4a017;border-radius:12px}
+</style></head><body>
+<div id="notifBar"><span id="notifText"></span><button onclick="closeNotif()">X</button></div>
+<header><div class="logo-wrap"><div class="orbit"><div class="star">⭐</div></div><svg class="logo-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a7a3a"/><circle cx="50" cy="50" r="42" fill="none" stroke="#d4a017" stroke-width="3"/><path d="M50 18 L68 38 L50 58 L32 38 Z" fill="#d4a017"/><circle cx="50" cy="38" r="7" fill="#00e676"/><path d="M20 60 Q35 75 50 60 Q65 75 80 60" fill="none" stroke="#d4a017" stroke-width="4" stroke-linecap="round"/></svg></div>
+<h1 style="margin:4px 0 0">Elyse Router</h1><small>Booster Global Core • Final Version</small><br><span id="dayBadge"></span></header>
+
+<div id="authBox"><h2 id="authTitle">Injira</h2>
+<input id="aName" placeholder="Izina ryawe (kwo kwiyandikisha gusa)"><input id="aEmail" placeholder="Email yawe"><input id="aPass" type="password" placeholder="Password">
+<button onclick="doAuth()" id="authBtn">Injira</button><button class="ghost" onclick="toggleAuth()" id="toggleBtn">Nta konti? Iyandikishe hano</button>
+<small>Uwa mbere wiyandikishije = Nyiri Urubuga (Admin). Amakuru abikwa kuri phone yawe gusa.</small></div>
+
+<div id="main">
+<div id="topBar"><span id="hello" style="font-weight:800"></span><button onclick="startVoice()">🎤 Vuga</button><label>📷 Ifoto<input type="file" accept="image/*" capture="camera" hidden onchange="readPhoto(event)"></label><button onclick="share()">📤 Kohereza</button><button onclick="logout()" style="background:#c00">🚪 Sohoka</button></div>
+<div id="admin"><b>👑 Nyiri Urubuga — Admin</b><br><span id="adminInfo"></span><br><input id="adminMsg" placeholder="Andika amenyesha yo kohereza abantu bose..." style="width:70%;padding:8px;border-radius:10px;border:1px solid #aaa"><button onclick="sendNotif()" style="background:#0a7a3a;color:#fff;border:0;padding:8px 12px;border-radius:10px;font-weight:800">Ohereza Amenyesha</button></div>
+<div class="tools"><button onclick="pick('sensing',this)">🔍 Sensing</button><button onclick="pick('logical',this)">🧠 Logical</button><button onclick="pick('creative',this)">🎨 Creative</button><button onclick="pick('books',this)">📚 Kwiga</button></div>
+<div id="chat"></div>
 </div>
-<h1 style="margin:6px 0 0">Elyse Router</h1><small>Booster Global Core • AI that knows what it doesn't know</small><br><span id="dayBadge"></span>
-</header>
-<div class="tools"><button onclick="pick('sensing',this)">🔍 Sensing</button><button onclick="pick('logical',this)">🧠 Logical</button><button onclick="pick('creative',this)">🎨 Creative Arts</button><button onclick="pick('books',this)">📚 Ibitabo</button></div>
-<div id="chat"><div class="msg">Muraho! Ndi <b>Elyse Router</b> — Booster Global Core. Bwira ikibazo. Iyo ntegereje, <b>Inyange</b> iraguruka. 🕊️</div></div>
-<div id="box"><input id="q" placeholder="Baza... shushanya, bara, weather, igitabo..."><button onclick="ask()">Ohereza</button></div>
+<div id="box" style="display:none"><input id="q" placeholder="Baza..."><button onclick="ask()">Ohereza</button></div>
 <script>
 const d=new Date(),m=d.getMonth()+1,day=d.getDate();let badge="✨ Uyu munsi ni umunsi mwiza wo kwiga";
-if(m==12&&day==25)badge="🎄 Noheli Nziza! 🎄 Uyu ni umunsi udasanzwe";
-if(m==1&&day==1)badge="🎉 Umwaka Mushya Muhire! 🎉";
-if(m==7&&day==4)badge="🇷🇼 Kwibohora — Rwanda Liberation Day 🇷🇼";
-if(m==4&&day==7)badge="🕯️ Kwibuka — Twibuke, Twubake";
-if(m==2&&day==14)badge="❤️ Saint Valentin ❤️";
-if(m==12&&day==31)badge="🎆 Umwaka urangiye — Murakoze! 🎆";
+if(m==12&&day==25)badge="🎄 Noheli Nziza! 🎄";if(m==1&&day==1)badge="🎉 Umwaka Mushya Muhire! 🎉";if(m==7&&day==4)badge="🇷🇼 Kwibohora 🇷🇼";if(m==4&&day==7)badge="🕯️ Kwibuka — Twibuke, Twubake";if(m==2&&day==14)badge="❤️ Saint Valentin ❤️";if(m==12&&day==31)badge="🎆 Umwaka urangiye 🎆";
 document.getElementById('dayBadge').textContent=badge;
-let mode='auto';function pick(t,btn){mode=t;document.querySelectorAll('.tools button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');add('System','Mode: '+t+' — Ndakoresha '+t+' tools.');}
-function add(who,txt){const c=document.getElementById('chat');const div=document.createElement('div');div.className='msg'+(who=='Wowe'?' me':'');div.innerHTML='<b>'+who+'</b><br>'+txt;c.appendChild(div);window.scrollTo(0,document.body.scrollHeight);return div;}
-function ask(){const inp=document.getElementById('q');const q=inp.value.trim();if(!q)return;add('Wowe',q);inp.value='';const load=add('Elyse','<span class="inyange">🕊️</span> Inyange iri kuguruka... Ndatekereza...');
-setTimeout(()=>{load.remove();let ans='';let low=q.toLowerCase();
-if(mode=='creative'||low.includes('shushanya')||low.includes('foto')||low.includes('inkuru')||low.includes('indirimbo')||low.includes('poster')||low.includes('draw')||low.includes('story')){ans='🎨 <b>Creative Arts Tool</b><br>Nshobora kugukorera: Inkuru, Indirimbo, Poster idea, Igishushanyo. Bwira: "Nkore inkuru y\'Inyange"';}
-else if(mode=='books'||low.includes('igitabo')||low.includes('soma')||low.includes('kwiga')||low.includes('book')){ans='📚 <b>Ibitabo Tool</b><br>Nshobora kugufasha kwiga: Gusoma, Kwiga, Gusobanura igitabo. Bwira igitabo ushaka: Nka "Nyigisha amateka"';}
-else if(mode=='logical'||low.includes('bara')||low.includes('calcul')||low.includes('+')||low.includes('code')||low.includes('logic')){try{let calc=q.replace(/[^0-9+\-*/(). ]/g,'');let r=eval(calc);ans='🧠 <b>Logical Tool</b><br>Igisubizo: <b>'+calc+' = '+r+'</b>';}catch(e){ans='🧠 <b>Logical Tool</b><br>Bwira imibare nka: 25+40 cyangwa code ushaka.'}}
-else if(mode=='sensing'||low.includes('weather')||low.includes('ikirere')||low.includes('news')||low.includes('amakuru')||low.includes('shaka')){ans='🔍 <b>Sensing Tool</b><br>Kigali — Ikirere ni cyiza. Amakuru mashya turayakurikira. Bwira icyo ushaka gushaka.';}
-else{ans='Nakumva. Router yahisemo <b>General Tool</b>. Ongera ubaze: Shaka gushushanya? Kubara? Igitabo? Cyangwa amakuru?';}
-add('Elyse',ans);},1200);}
+let isRegister=false,mode='auto',current=null;
+function toggleAuth(){isRegister=!isRegister;document.getElementById('authTitle').textContent=isRegister?'Iyandikishe':'Injira';document.getElementById('authBtn').textContent=isRegister?'Iyandikishe':'Injira';document.getElementById('toggleBtn').textContent=isRegister?'Usanzwe? Injira hano':'Nta konti? Iyandikishe hano';document.getElementById('aName').style.display=isRegister?'block':'none';}
+document.getElementById('aName').style.display='none';
+function getUsers(){return JSON.parse(localStorage.getItem('elyse_users')||'[]')}function saveUsers(u){localStorage.setItem('elyse_users',JSON.stringify(u))}
+function doAuth(){let name=document.getElementById('aName').value.trim(),email=document.getElementById('aEmail').value.trim().toLowerCase(),pass=document.getElementById('aPass').value;if(!email||!pass){alert('Shyiramo Email na Password');return}let users=getUsers();
+if(isRegister){if(!name){alert('Shyiramo izina');return}if(users.find(u=>u.email==email)){alert('Uyu email urasanzwe — Injira');return}let isAdmin=users.length==0;let user={name,email,pass,isAdmin,joined:new Date().toLocaleDateString(),count:0};users.push(user);saveUsers(users);login(user);showNotif('🎉 Murakaza neza '+name+'! '+(isAdmin?'Wowe uri Nyiri Urubuga 👑':'Konti yawe irakora'));}
+else{let u=users.find(x=>x.email==email&&x.pass==pass);if(!u){alert('Email cyangwa Password siyo — Gerageza nanone cyangwa Iyandikishe');return}login(u);showNotif('👋 Muraho '+u.name+'! Murakaza neza kugaruka.');}}
+function login(u){current=u;localStorage.setItem('elyse_session',JSON.stringify(u));document.getElementById('authBox').style.display='none';document.getElementById('main').style.display='block';document.getElementById('box').style.display='flex';document.getElementById('hello').textContent='👤 '+u.name+(u.isAdmin?' 👑 Admin':'');if(u.isAdmin){document.getElementById('admin').style.display='block';let users=getUsers();document.getElementById('adminInfo').textContent='Abiyandikishije: '+users.length+' | Wowe uri Nyiri Urubuga. Ushobora kohereza amenyesha.'}add('Elyse','Muraho '+u.name+'! Ndi Elyse Router. Bwira ikibazo. 🕊️');checkAutoNotif();}
+function logout(){localStorage.removeItem('elyse_session');location.reload();}
+function showNotif(t){document.getElementById('notifText').textContent=t;document.getElementById('notifBar').style.display='block';}
+function closeNotif(){document.getElementById('notifBar').style.display='none';}
+function sendNotif(){let msg=document.getElementById('adminMsg').value.trim();if(!msg)return;localStorage.setItem('elyse_global_notif',msg);showNotif('📢 Amenyesha ya Admin: '+msg);document.getElementById('adminMsg').value='';alert('Amenyesha yoherejwe!');}
+function checkAutoNotif(){let g=localStorage.getItem('elyse_global_notif');if(g)showNotif('📢 '+g);else if(m==12&&day==25)showNotif('🎄 Noheli Nziza! Uyu munsi system iragufasha kwiga no gushushanya.');else if(m==1&&day==1)showNotif('🎉 Umwaka Mushya Muhire! Tangira umwaka n\'Elyse Router.');}
+let saved=localStorage.getItem('elyse_session');if(saved){try{login(JSON.parse(saved))}catch(e){}}
+function pick(t,btn){mode=t;document.querySelectorAll('.tools button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');add('System','Mode: '+t);}
+function add(who,txt){const c=document.getElementById('chat');if(!c)return;const div=document.createElement('div');div.className='msg'+(who=='Wowe'?' me':'');div.innerHTML='<b>'+who+'</b><br>'+txt;c.appendChild(div);window.scrollTo(0,document.body.scrollHeight);return div;}
+function speak(t){try{let u=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g,''));u.lang='rw-RW';speechSynthesis.speak(u);}catch(e){}}
+function startVoice(){try{let R=window.SpeechRecognition||window.webkitSpeechRecognition;let r=new R();r.lang='en-US';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;ask();};r.start();add('Elyse','🎤 Ndakumva... Vuga ubu.');}catch(e){add('Elyse','🎤 Amajwi ntashoboka hano, andika.');}}
+function readPhoto(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{add('Wowe','<img src="'+rd.result+'" style="max-width:100%;border-radius:12px">');add('Elyse','📷 <b>Ifoto</b><br>Nabonye ifoto yawe, '+current.name+'. Bwira: "Sobanura iyi foto"');};rd.readAsDataURL(f);}
+function share(){let link=location.href;if(navigator.share){navigator.share({title:'Elyse Router',text:'Reba system yanjye!',url:link});}else{navigator.clipboard.writeText(link);add('Elyse','📤 Link nakopiye: '+link);}}
+function ask(){const inp=document.getElementById('q');const q=inp.value.trim();if(!q)return;add('Wowe',q);inp.value='';let users=getUsers();let u=users.find(x=>x.email==current.email);if(u){u.count=(u.count||0)+1;saveUsers(users);current=u;localStorage.setItem('elyse_session',JSON.stringify(u));}const load=add('Elyse','<span class="inyange">🕊️</span> Inyange iri kuguruka...');
+setTimeout(()=>{load.remove();let low=q.toLowerCase(),ans='';
+if(mode=='creative'||/shushanya|foto|inkuru|indirimbo|poster|draw|story/.test(low))ans='🎨 <b>Creative Arts</b><br>Nshobora: Inkuru, Indirimbo, Poster. Bwira: "Nkore inkuru y\'Inyange"';
+else if(mode=='books'||/igitabo|soma|kwiga|book|isomo|amateka/.test(low))ans='📚 <b>Kwiga / Ibitabo</b><br>Isomo: Soma, Wandike icyo wumva, Baza ibibazo 3. Bwira: "Nyigisha amateka"';
+else if(mode=='logical'||/bara|calcul|\+|code|logic/.test(low)){try{let c=q.replace(/[^0-9+\-*/(). ]/g,'');ans='🧠 <b>Logical</b><br>'+c+' = <b>'+eval(c)+'</b>';}catch(e){ans='🧠 Bwira: 25+40';}}
+else if(mode=='sensing'||/weather|ikirere|news|amakuru|shaka/.test(low))ans='🔍 <b>Sensing</b><br>Kigali — Ikirere ni cyiza. Bwira icyo ushaka gushaka.';
+else ans='Nakumva, '+current.name+'. Bwira: Kwiga? Gushushanya? Kubara? Ifoto?';
+add('Elyse',ans);speak(ans);},1100);}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 </script></body></html>
