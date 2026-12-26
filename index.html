@@ -406,5 +406,59 @@ function runMega(){
   out.innerHTML='<div class="card2">🚀 <b>Core yatangiye:</b><br>'+jobs.map(j=>'⏳ '+j).join('<br>')+'<br><small>Byose bihurira — Package imwe — Local — Private</small></div>';
 }
 </script>
+  <script>
+// ============ AI IKUBAKA NYAKURI — WEBSITE / APP — NTISUBIZA GUSA ============
+function buildWebsite(name){
+  name=name||'Elyse Business';
+  let html='<!DOCTYPE html><html lang="rw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{background:#0b1220;color:#fff;font-family:sans-serif;margin:0;text-align:center;padding:20px}h1{color:#f5c542}button{background:#f5c542;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}.card{background:#111c33;border-radius:14px;padding:16px;margin:12px auto;max-width:500px}</style></head><body><h1>💎 '+name+'</h1><p>Murakaza neza — Website yawe — Yubatswe na Elyse Core</p><div class="card"><h3>🏨 Serivisi</h3><p>Hotel • Shop • Transport • Booking</p><button onclick="alert(\'Murakoze! Twakwandikiye.\')">📞 Twandikire</button></div><div class="card"><h3>🛒 Ibicuruzwa</h3><p>Reba ibiciro — Gura — MoMo *182#</p></div><p style="color:#888">© '+name+' — Kigali</p></body></html>';
+  return html;
+}
+function buildApp(name){
+  name=name||'Elyse App';
+  let html='<!DOCTYPE html><html lang="rw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title><style>body{background:#0b1220;color:#fff;font-family:sans-serif;margin:0;padding:14px}h1{color:#f5c542;text-align:center}.tabs{display:flex;gap:6px;justify-content:center}.tabs button{background:#111c33;color:#fff;border:0;padding:10px 14px;border-radius:20px}.card{background:#111c33;border-radius:14px;padding:14px;margin:10px 0}button{background:#22c55e;color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:bold}</style></head><body><h1>📱 '+name+'</h1><div class="tabs"><button>🏠 Home</button><button>🛒 Shop</button><button>💬 Chat</button><button>👤 Profile</button></div><div class="card"><b>Murakaza neza!</b><p>App yawe — Yubatswe na Elyse Core — Ikora kuri telefone.</p><button onclick="alert(\'Byakunze! 🎉\')">▶️ Tangira</button></div></body></html>';
+  return html;
+}
+function showBuilt(type,code,name){
+  let chat=document.getElementById('chat')||document.getElementById('aiChat');
+  if(!chat)return;
+  let id='built'+Date.now();
+  chat.innerHTML+='<p><b>💎 Elyse:</b> ✅ Nayikubakiye! '+(type==='website'?'🌐 Website':'📱 App')+' ya <b>'+name+'</b> — Reba munsi 👇</p>'
+  +'<div style="background:#fff;border-radius:12px;overflow:hidden;margin:8px 0"><iframe id="'+id+'" style="width:100%;height:320px;border:0"></iframe></div>'
+  +'<button onclick="downloadBuilt(\''+id+'\',\''+type+'\')" style="background:#22c55e;color:#fff">⬇️ Kurura — Download</button> '
+  +'<button onclick="copyBuilt(\''+id+'\')" style="background:#f5c542">📋 Copy Code</button> '
+  +'<button onclick="openBuilt(\''+id+'\')" style="background:#2563eb;color:#fff">🔍 Fungura Nini</button>';
+  let frame=document.getElementById(id);
+  frame.srcdoc=code;
+  frame.dataset.code=code;
+  chat.scrollTop=chat.scrollHeight;
+}
+function downloadBuilt(id,type){
+  let code=document.getElementById(id).dataset.code;
+  let blob=new Blob([code],{type:'text/html'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(type==='website'?'website':'app')+'.html';a.click();
+  alert('⬇️ Yamanuwe — Fungura file — Website/App yawe irakora');
+}
+function copyBuilt(id){navigator.clipboard.writeText(document.getElementById(id).dataset.code);alert('✅ Code yakopwe — Shyira muri GitHub — index.html');}
+function openBuilt(id){let code=document.getElementById(id).dataset.code;let w=window.open();w.document.write(code);w.document.close();}
+// OVERRIDE brain — IYO UVUGA NYUBAKIRA — IKUBAKA — NTISUBIZA GUSA
+let _origBrain=brain;
+brain=function(txt){
+  let low=txt.toLowerCase();
+  if(/nyubakira website|kubaka website|nshaka website|website/.test(low)){
+    let name=(txt.split('ya ')[1]||txt.split('—')[1]||'Elyse Business').trim().replace(/website/gi,'').trim()||'Elyse Business';
+    if(name.length<3)name='Elyse Business';
+    setTimeout(function(){showBuilt('website',buildWebsite(name),name);},400);
+    return '🏗️ Ndimo kukubakira Website ya <b>'+name+'</b> — Tegereza gato...';
+  }
+  if(/nyubakira app|kubaka app|nshaka app|\bapp\b/.test(low)){
+    let name=(txt.split('ya ')[1]||'Elyse App').trim()||'Elyse App';
+    if(name.length<3)name='Elyse App';
+    setTimeout(function(){showBuilt('app',buildApp(name),name);},400);
+    return '📱 Ndimo kukubakira App ya <b>'+name+'</b> — Tegereza gato...';
+  }
+  if(/logo/.test(low))return '🎨 Logo: Mbwira izina + amabara — Urugero: `logo ya Hotel Kigali — Zahabu` — Ndikora.';
+  return _origBrain(txt);
+};
+</script>
 </body>
 </html>
