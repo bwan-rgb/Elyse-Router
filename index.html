@@ -351,5 +351,60 @@ render=function(){
   }
 };
 </script>
+  <script>
+// ============ ELYSE MEGA CORE — G — BYOSE RIMWE ============
+let MEGA=[
+{id:'design',icon:'🎨',name:'Design',tools:'Flux + ComfyUI + Fooocus',subs:['Logo','Poster','Gushushanya','Flyer']},
+{id:'music',icon:'🎵',name:'Indirimbo',tools:'YuE + MusicGen + Riffusion',subs:['Indirimbo','Beat','Lyrics']},
+{id:'voice',icon:'🎤',name:'Ijwi',tools:'Piper + Bark + XTTS',subs:['Soma','Vuga','Ijwi ryanjye']},
+{id:'film',icon:'🎬',name:'Filime',tools:'Wan2.1 + CogVideoX + AnimateDiff',subs:['Filime nto','Video','Animation']},
+{id:'apps',icon:'📱',name:'Apps',tools:'DeepSeek-Coder + Qwen + OpenHands',subs:['App ya Shop','App ya Hotel','Website']},
+{id:'letters',icon:'✍️',name:'Letters',tools:'Mistral + Gemma + Phi-4',subs:['Ibaruwa','CV','Raporo','Igitabo']},
+{id:'3d',icon:'🧊',name:'3D',tools:'TripoSR + Shap-E + Blender',subs:['Inzu 3D','Igicuruzwa 3D']},
+{id:'agents',icon:'🧠',name:'Agents',tools:'CrewAI + AutoGen + LangGraph',subs:['Team ikora','Package yose']}
+];
+let _origRender7=render;
+render=function(){
+  _origRender7();
+  let side=document.getElementById('side');
+  if(side&&!document.getElementById('megaBtn')){
+    let b=document.createElement('button');
+    b.id='megaBtn';b.innerHTML='🚀 Mega Core<small>Byose rimwe — G</small>';
+    b.onclick=showMega;side.appendChild(b);
+  }
+};
+function showMega(){
+  TAB='mega';
+  document.getElementById('main').innerHTML='<h3>🚀 Mega Core — Byose Rimwe — Core Igenzura</h3>'
+  +'<div class="card2">🧠 <b>Package:</b> Andika icyo ushaka — Core ihitamo amashami — Ihuza byose<br><div class="ein"><input id="megaInp" placeholder="Urug: Nkorera indirimbo + Video + Poster ya Hotel Kigali"><button onclick="runMega()">Kora Byose ➤</button></div><div id="megaOut" style="margin-top:8px"></div></div>'
+  +'<div class="grid">'+MEGA.map(c=>'<div class="card2" style="cursor:pointer" onclick="openMega(\''+c.id+'\')"><b>'+c.icon+' '+c.name+'</b><small>'+c.tools+'</small></div>').join('')+'</div>';
+}
+function openMega(id){
+  let c=MEGA.find(x=>x.id===id);
+  document.getElementById('main').innerHTML='<h3>'+c.icon+' '+c.name+'</h3><p style="font-size:12px;color:#aaa">AI: '+c.tools+' — Local — Private</p>'
+  +'<div class="subs">'+c.subs.map(s=>'<button onclick="document.getElementById(\'megaChatInp\').value=\''+s+' — \'">'+s+'</button>').join('')+'</div>'
+  +'<div class="chat" id="megaChat"><p><b>'+c.icon+' AI:</b> Muraho! Mbwira icyo ushaka.</p></div>'
+  +'<div class="ein"><input id="megaChatInp" placeholder="Andika..."><button onclick="sendMega(\''+id+'\')">Kora ➤</button></div>'
+  +'<button onclick="showMega()" style="background:#fff">↩️ Gusubira inyuma</button>';
+}
+function sendMega(id){
+  let i=document.getElementById('megaChatInp');let txt=i.value.trim();if(!txt)return;
+  let chat=document.getElementById('megaChat');let c=MEGA.find(x=>x.id===id);
+  chat.innerHTML+='<p><b>👤 Wowe:</b> '+txt+'</p><p><b>'+c.icon+' AI:</b> Ndimo gukora "'+txt+'" — '+c.tools+' — Local — Igisubizo kizaza hano iyo washyize tool kuri machine.</p>';
+  i.value='';chat.scrollTop=chat.scrollHeight;
+}
+function runMega(){
+  let txt=document.getElementById('megaInp').value.trim();if(!txt)return;
+  let out=document.getElementById('megaOut');let jobs=[];
+  if(/indirimbo|music|beat/i.test(txt))jobs.push('🎵 YuE — Indirimbo');
+  if(/video|filime|film/i.test(txt))jobs.push('🎬 Wan2.1 — Video');
+  if(/poster|logo|design|gushushanya/i.test(txt))jobs.push('🎨 Flux — Poster/Logo');
+  if(/app|website/i.test(txt))jobs.push('📱 DeepSeek-Coder — App/Website');
+  if(/ibaruwa|cv|letter/i.test(txt))jobs.push('✍️ Mistral — Ibaruwa');
+  if(/3d|inzu/i.test(txt))jobs.push('🧊 TripoSR — 3D');
+  if(!jobs.length)jobs=['🧠 Agents — CrewAI — Team ikora byose'];
+  out.innerHTML='<div class="card2">🚀 <b>Core yatangiye:</b><br>'+jobs.map(j=>'⏳ '+j).join('<br>')+'<br><small>Byose bihurira — Package imwe — Local — Private</small></div>';
+}
+</script>
 </body>
 </html>
