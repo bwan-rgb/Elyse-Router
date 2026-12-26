@@ -91,5 +91,20 @@ function send(){
 }
 function quick(v){document.getElementById('q').value=v;send();}
 </script>
+  <script>
+(function(){
+  let cont=JSON.parse(localStorage.getItem('elyse_content')||'{}');
+  let s=JSON.parse(localStorage.getItem('elyse_settings')||'{}');
+  let logo=localStorage.getItem('elyse_logo');
+  if(s.maint==='on'){document.body.innerHTML='<div style="text-align:center;padding:60px 20px;color:#fff;background:#0b1220;min-height:100vh"><h1 style="color:#f5c542">💎 ELYSE ROUTER</h1><h2>🔧 Maintenance</h2><p>System irimo gukosorwa — Subira mu kanya.</p><a href="admin.html" style="color:#f5c542">Admin</a></div>';return;}
+  if(cont.title){document.querySelectorAll('h1').forEach(e=>e.textContent=cont.title);}
+  if(cont.sub){let ps=document.querySelectorAll('p');if(ps[0])ps[0].textContent=cont.sub;}
+  if(cont.guard){let g=document.querySelector('.guard');if(g)g.textContent=cont.guard;}
+  if(cont.announce){let d=document.createElement('div');d.textContent='📢 '+cont.announce;d.style.cssText='background:#f5c542;color:#111;padding:12px;text-align:center;font-weight:bold';document.body.prepend(d);}
+  if(logo){document.querySelectorAll('img').forEach(img=>{if(img.src.includes('logo'))img.src=logo;});}
+  if(s.signup==='off'){let b=document.querySelector('[onclick="elyseSignup()"]');if(b){b.disabled=true;b.textContent='YIYANDIKISHE — BIFUNZE';b.style.opacity='0.5';}}
+  if(s.guard==='off'){let g=document.querySelector('.guard');if(g)g.style.display='none';}
+})();
+</script>
 </body>
 </html>
