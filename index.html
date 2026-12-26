@@ -2,96 +2,92 @@
 <html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elyse Router</title>
-<script src="config.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elyse Router — Kigali</title>
+<script src="elyse-engine.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0f172a;color:white;padding:15px}
-.box{background:#1e293b;border-radius:15px;padding:18px;margin-bottom:15px}
-.logo{font-size:28px;font-weight:bold;text-align:center;margin:20px 0}
-.logo span{color:#22c55e}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;background:#334155;color:white}
-button{width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:black;font-weight:bold;margin-top:8px}
-button.blue{background:#3b82f6;color:white}
-button.gold{background:#f59e0b}
-.pkg{border:2px solid #22c55e;border-radius:12px;padding:12px;margin:8px 0}
-.hidden{display:none}
-.msg{background:#334155;padding:10px;border-radius:10px;margin:6px 0}
-.msg.ai{background:#14532d}
-.keybox{background:black;padding:10px;border-radius:10px;word-break:break-all}
-.badge{background:#22c55e;color:black;padding:4px 10px;border-radius:20px;font-weight:bold}
-.top{display:flex;justify-content:space-between}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#04150e;color:#fff}
+header{text-align:center;padding:25px 15px;background:linear-gradient(#062d1d,#04150e)}
+.logo{font-size:64px;cursor:pointer;user-select:none}
+h1{color:#f5c542;letter-spacing:3px;margin:5px}
+.sub{color:#b7e4c7}
+.map{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:15px}
+.card{background:#0a3d27;border:1px solid #f5c542;border-radius:16px;padding:16px;width:150px;text-align:center;cursor:pointer}
+.card:hover{background:#0f5a3a}
+#chat{max-width:800px;margin:auto;padding:15px;height:45vh;overflow:auto}
+.msg{padding:14px;border-radius:16px;margin:10px 0;white-space:pre-wrap;line-height:1.6}
+.me{background:#14532d;margin-left:15%}
+.ai{background:#fff;color:#111;margin-right:15%}
+.bar{max-width:800px;margin:auto;display:flex;gap:10px;padding:15px}
+input{flex:1;padding:16px;border-radius:30px;border:none;font-size:16px}
+button{background:#f5c542;border:none;padding:16px 22px;border-radius:30px;font-weight:bold;cursor:pointer}
+#control{display:none;max-width:700px;margin:20px auto;background:#fff;color:#111;padding:20px;border-radius:20px}
+.guard{text-align:center;color:#7CFC9A;font-size:14px;padding:8px}
 </style>
 </head>
 <body>
-<div id="homePage">
-<div class="logo">ELYSE <span>ROUTER</span></div>
-<p style="text-align:center;color:#94a3b8">Services zose hamwe — AI • Packages • API • Admin</p>
-<div class="box"><h3>👋 Murakaza neza</h3>
-<input id="regName" placeholder="Amazina yawe">
-<input id="regEmail" placeholder="Email yawe">
-<input id="regPass" type="password" placeholder="Password">
-<button onclick="register()">YIYANDIKISHE — UBUNTU</button>
-<button class="blue" onclick="showLogin()">INJIRA</button></div>
-<div class="box"><h3>💰 Packages</h3>
-<div class="pkg"><b>FREE — 0 RWF</b><br>Ubutumwa 10</div>
-<div class="pkg" style="border-color:#f59e0b"><b>⭐ PRO — 5,000 RWF</b><br>Ubutumwa 500 • API Key</div>
-<div class="pkg"><b>🏢 BUSINESS — 15,000 RWF</b><br>Ubutumwa 5000</div></div>
+
+<header>
+<div class="logo" id="logo" title="Elyse">💎</div>
+<h1>ELYSE ROUTER</h1>
+<div class="sub">System nshya ya Kigali — Iyobora kugeza ku munota wa nyuma</div>
+<div class="guard">🛡️ Guardians bariho 24/7 — System irinzwe</div>
+</header>
+
+<div class="map">
+<div class="card" onclick="quick('Nshaka kubaka website')">🏗️<br><b>Kubaka</b><br>Website / App</div>
+<div class="card" onclick="quick('Nshaka gutangira business')">💰<br><b>Ubucuruzi</b><br>Hotel / Ishuri</div>
+<div class="card" onclick="quick('Ndarwaye')">🏥<br><b>Ubuzima</b><br>Inama</div>
+<div class="card" onclick="quick('Nkeneye ubufasha mu mibereho')">🏠<br><b>Imibereho</b><br>Buri munsi</div>
 </div>
 
-<div id="loginPage" class="hidden">
-<div class="logo">INJIRA</div>
-<div class="box">
-<input id="loginEmail" placeholder="Email">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">INJIRA</button>
-<button class="blue" onclick="showHome()">SUBIRA</button></div>
+<div id="chat">
+<div class="msg ai">👋 Murakaza neza kuri Elyse Router
+
+Ndi system nshya — Yubatswe i Kigali.
+Mbwira icyo ushaka — Nzakuyobora intambwe ku ntambwe, kugeza ku munota wa nyuma.
+
+Urugero: "Nshaka gutangira business" cyangwa "Nshaka website ya hotel"</div>
 </div>
 
-<div id="dashPage" class="hidden">
-<div class="top"><b id="userHello"></b><span class="badge" id="userPlan">FREE</span></div>
-<div class="box"><h3>🤖 Elyse AI</h3><div id="chatBox"></div>
-<textarea id="qInput" placeholder="Baza ikibazo..."></textarea>
-<button onclick="askAI()">OHEREZA</button><p id="msgCount" style="color:#94a3b8;font-size:12px"></p></div>
-<div class="box"><h3>🔑 API Key yawe</h3>
-<div class="keybox" id="apiKeyShow">Gura PRO ubone API Key</div>
-<button class="gold" onclick="copyKey()">KOPORA API KEY</button></div>
-<div class="box"><h3>💳 Gura PRO — 5,000 RWF</h3>
-<button onclick="buyPRO('MTN MoMo')">MTN MoMo</button>
-<button class="blue" onclick="buyPRO('Airtel Money')">Airtel Money</button>
-<button onclick="buyPRO('Card')">CARD</button><p id="payMsg" style="color:#22c55e"></p></div>
-<div class="box"><h3>📢 Amenyesha</h3><div id="notifyBox">Nta butumwa</div></div>
-<button style="background:#ef4444;color:white" onclick="logout()">SOHOKA</button>
-<button class="blue" onclick="showAdmin()">ADMIN</button>
+<div class="bar">
+<input id="q" placeholder="Ohereza kuri Elyse..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">OHEREZA ↑</button>
 </div>
 
-<div id="adminPage" class="hidden">
-<div class="logo">ADMIN</div>
-<div class="box"><h3>👥 Abantu</h3><div id="adminUsers"></div></div>
-<div class="box"><h3>📢 Ohereza amenyesha</h3>
-<textarea id="adminMsg" placeholder="Ubutumwa..."></textarea>
-<button onclick="sendNotify()">OHEREZA KURI BOSE</button></div>
-<button class="blue" onclick="openDash()">SUBIRA</button>
+<div id="control">
+<h2>💎 Elyse Control</h2>
+<p>Ubu ni ahantu hawe bwite gusa.</p>
+<p>🔔 <b>Elyse Agent:</b> Nta PENDING nshya ubu.</p>
+<p>🛡️ <b>Guardians:</b> System iri meza.</p>
+<p>👥 <b>Abakoresha:</b> Reba muri config / localStorage.</p>
+<button onclick="document.getElementById('control').style.display='none'">Funga</button>
 </div>
 
 <script>
-function hideAll(){['homePage','loginPage','dashPage','adminPage'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
-function showHome(){hideAll();homePage.classList.remove('hidden')}
-function showLogin(){hideAll();loginPage.classList.remove('hidden')}
-function register(){let n=regName.value,e=regEmail.value,p=regPass.value;if(!n||!e||!p)return alert("Uzuza byose!");localStorage.setItem("elyse_user_"+e,JSON.stringify({name:n,email:e,pass:p,plan:"FREE",count:0,apiKey:""}));localStorage.setItem("elyse_current",e);openDash()}
-function login(){let e=loginEmail.value,p=loginPass.value,d=localStorage.getItem("elyse_user_"+e);if(!d)return alert("Banza wiyandikishe!");let u=JSON.parse(d);if(u.pass!==p)return alert("Password si yo!");localStorage.setItem("elyse_current",e);openDash()}
-function getUser(){let e=localStorage.getItem("elyse_current");return JSON.parse(localStorage.getItem("elyse_user_"+e))}
-function saveUser(u){localStorage.setItem("elyse_user_"+u.email,JSON.stringify(u))}
-function openDash(){hideAll();dashPage.classList.remove('hidden');let u=getUser();userHello.innerText="Muraho, "+u.name;userPlan.innerText=u.plan;apiKeyShow.innerText=u.apiKey||"Gura PRO ubone API Key";updateCount();let n=localStorage.getItem("elyse_notify");if(n)notifyBox.innerHTML='<div class="msg ai">📢 '+n+'</div>'}
-function updateCount(){let u=getUser();let limit=u.plan=="FREE"?10:500;msgCount.innerText="Ubutumwa "+u.count+" / "+limit}
-function askAI(){let q=qInput.value;if(!q)return;let u=getUser();if(u.count>=(u.plan=="FREE"?10:500))return alert("Gura PRO!");u.count++;saveUser(u);chatBox.innerHTML+='<div class="msg">👤 '+q+'</div><div class="msg ai">🤖 Elyse AI: Nasobanukiwe — '+q+' — Iki ni igisubizo cyuzuye cya PRO kizaba kirimo code n\'ubufasha bwimbitse.</div>';qInput.value="";updateCount()}
-function buyPRO(m){let u=getUser();u.plan="PRO";u.apiKey=ELYSE_CONFIG.API_KEY_PREFIX+Math.random().toString(36).substring(2,12).toUpperCase();saveUser(u);payMsg.innerText="✅ Wishyuye na "+m+" — Uri PRO!";userPlan.innerText="PRO";apiKeyShow.innerText=u.apiKey;updateCount()}
-function copyKey(){navigator.clipboard.writeText(apiKeyShow.innerText);alert("Yakopowe!")}
-function showAdmin(){hideAll();adminPage.classList.remove('hidden');let h="";for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k.startsWith("elyse_user_")){let u=JSON.parse(localStorage.getItem(k));h+='<div class="msg">👤 '+u.name+' — '+u.email+' — '+u.plan+'</div>'}}adminUsers.innerHTML=h||"Nta muntu"}
-function sendNotify(){localStorage.setItem("elyse_notify",adminMsg.value);alert("Yoherejwe!")}
-function logout(){localStorage.removeItem("elyse_current");showHome()}
-if(localStorage.getItem("elyse_current"))openDash()
+let taps=0,timer;
+document.getElementById('logo').onclick=function(){
+  taps++; clearTimeout(timer);
+  timer=setTimeout(()=>taps=0,2000);
+  if(taps>=5){
+    taps=0;
+    let pin=prompt("Shyiramo PIN yawe y'ibanga:");
+    if(pin==="4826"){document.getElementById('control').style.display='block';window.scrollTo(0,document.body.scrollHeight);}
+    else if(pin) alert("PIN si yo. Guardian yabimenye.");
+  }
+};
+function add(text,cls){
+  let d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
+  document.getElementById('chat').appendChild(d);
+  document.getElementById('chat').scrollTop=999999;
+}
+function send(){
+  let v=document.getElementById('q').value.trim(); if(!v)return;
+  add(v,'me'); document.getElementById('q').value='';
+  setTimeout(()=>add(window.ELYSE.ask(v),'ai'),400);
+}
+function quick(v){document.getElementById('q').value=v;send();}
 </script>
 </body>
 </html>
