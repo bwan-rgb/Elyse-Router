@@ -85,5 +85,101 @@ let PROMPTS=['Murakaza neza kuri Elyse...','Nshaka website ya hotel...','I want 
 function type(){let inp=document.getElementById('inp');if(!inp){setTimeout(type,500);return;}if(document.activeElement===inp){inp.placeholder='Andika hano...';setTimeout(type,1000);return;}let full=PROMPTS[PI];if(!DEL){CI++;if(CI>=full.length){DEL=true;setTimeout(type,1500);inp.placeholder=full;return;}}else{CI--;if(CI<=0){DEL=false;PI=(PI+1)%PROMPTS.length;}}inp.placeholder=full.substring(0,CI)+'|';setTimeout(type,DEL?20:55);}
 document.addEventListener('DOMContentLoaded',function(){render();let logo=localStorage.getItem('elyse_logo');if(logo)document.getElementById('logoImg').src=logo;});
 </script>
+  <script>
+// UMUCURUZI AI + DASHBOARD YE + ADMIN DASHBOARDS + NOTIFICATIONS + IBYEREKEZO
+function elyseNotify(){
+  let prods=JSON.parse(localStorage.getItem('elyse_products')||'[]');
+  let orders=JSON.parse(localStorage.getItem('elyse_orders')||'[]');
+  let trips=JSON.parse(localStorage.getItem('elyse_trips')||'[]');
+  let att=JSON.parse(localStorage.getItem('elyse_attendance')||'[]');
+  let rev=orders.reduce((s,o)=>s+Number(o.amount||0),0);
+  let cost=prods.reduce((s,p)=>s+Number(p.price||0)*0.6,0); // Igiciro cy'ibicuruzwa = 60%
+  let profit=rev-cost; let tax=Math.round(rev*0.18);
+  let debt=Math.max(0,cost-rev);
+  let notes={
+    rw:[rev>0?'💰 Wungutse: '+profit.toLocaleString()+' RWF — Komeza! 🎉':'📊 Nta order irabaho — Shyira ibicuruzwa ku Isoko.',
+    '🧾 Imisoro (18%): '+tax.toLocaleString()+' RWF — Ishyurwa ku itariki 15.',
+    debt>0?'⚠️ Ideni: '+debt.toLocaleString()+' RWF — Wishyure mbere y\'itariki 30.':'✅ Nta deni ufite — Uri neza!',
+    '📦 Ibicuruzwa: '+prods.length+' • Orders: '+orders.length+' • Transport: '+trips.length+' • Attendance: '+att.length],
+    en:[rev>0?'💰 Profit: '+profit.toLocaleString()+' RWF — Keep going! 🎉':'📊 No order yet — Add products to Market.',
+    '🧾 Tax (18%): '+tax.toLocaleString()+' RWF — Due on 15th.',
+    debt>0?'⚠️ Debt: '+debt.toLocaleString()+' RWF — Pay before 30th.':'✅ No debt — You are good!',
+    '📦 Products: '+prods.length+' • Orders: '+orders.length+' • Transport: '+trips.length+' • Attendance: '+att.length],
+    fr:[rev>0?'💰 Bénéfice: '+profit.toLocaleString()+' RWF — Continuez! 🎉':'📊 Aucune commande — Ajoutez des produits.',
+    '🧾 Taxe (18%): '+tax.toLocaleString()+' RWF — Échéance le 15.',
+    debt>0?'⚠️ Dette: '+debt.toLocaleString()+' RWF — Payez avant le 30.':'✅ Aucune dette — Vous êtes bien!',
+    '📦 Produits: '+prods.length+' • Commandes: '+orders.length+' • Transport: '+trips.length+' • Présence: '+att.length],
+    sw:[rev>0?'💰 Faida: '+profit.toLocaleString()+' RWF — Endelea! 🎉':'📊 Hakuna oda — Ongeza bidhaa Sokoni.',
+    '🧾 Kodi (18%): '+tax.toLocaleString()+' RWF — Inalipwa tarehe 15.',
+    debt>0?'⚠️ Deni: '+debt.toLocaleString()+' RWF — Lipa kabla ya 30.':'✅ Hakuna deni — Uko sawa!',
+    '📦 Bidhaa: '+prods.length+' • Oda: '+orders.length+' • Transport: '+trips.length+' • Attendance: '+att.length]
+  };
+  return notes[LANG]||notes.rw;
+}
+function merchantAIAnswer(txt){
+  let biz=JSON.parse(localStorage.getItem('elyse_business')||'{}');
+  let prods=JSON.parse(localStorage.getItem('elyse_products')||'[]');
+  let low=txt.toLowerCase();
+  if(!biz.name) return {rw:'🏪 Nturiragira Business — Jya muri 🏨 Business uyibike, hanyuma AI yawe izasobanura amakuru yawe.',en:'🏪 No Business yet — Go to 🏨 Business, save it, then your AI will explain your info.',fr:'🏪 Pas de Business — Allez à 🏨 Business.',sw:'🏪 Hakuna Biashara — Nenda 🏨 Business.'}[LANG];
+  if(/igiciro|price|prix|bei/.test(low)){
+    if(!prods.length) return '💰 '+biz.name+': Nta gicuruzwa — Injiza muri 🛒 Market.';
+    return '💰 '+biz.name+' — Ibiciro:\n'+prods.map(p=>p.name+' = '+Number(p.price).toLocaleString()+' RWF').join('\n');
+  }
+  if(/aho|where|où|wapi|location/.test(low)) return '📍 '+biz.name+' iri '+biz.location+' — 📞 '+biz.phone;
+  if(/serivisi|service|huduma/.test(low)) return '🛎️ '+biz.name+' — Serivisi: '+biz.desc;
+  if(/telefone|phone|téléphone|simu/.test(low)) return '📞 '+biz.name+' — '+biz.phone;
+  return '🏪 Ndi AI ya '+biz.name+' — '+biz.type+' — '+biz.location+'. Mbaza: ibiciro, aho uri, serivisi, telefone. Ndasobanura amakuru WAINJIJE gusa. 😄';
+}
+function showMerchant(){
+  let biz=JSON.parse(localStorage.getItem('elyse_business')||'{}');
+  let prods=JSON.parse(localStorage.getItem('elyse_products')||'[]');
+  let orders=JSON.parse(localStorage.getItem('elyse_orders')||'[]');
+  let rev=orders.reduce((s,o)=>s+Number(o.amount||0),0);
+  let cost=prods.reduce((s,p)=>s+Number(p.price||0)*0.6,0);
+  let profit=rev-cost, tax=Math.round(rev*0.18), debt=Math.max(0,cost-rev);
+  let main=document.getElementById('main');
+  main.innerHTML='<h3>🏪 AI ya Shop yawe + Dashboard yawe</h3>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px"><b>🤖 AI ya '+ (biz.name||'Shop yawe') +'</b><br><small>Ihorana nawe — Isobanura amakuru WAINJIJE gusa</small><div class="chat" id="mChat" style="height:160px"><p><b>🤖 AI:</b> Muraho! Ndi AI ya '+(biz.name||'shop yawe')+'. Mbaza ibiciro, aho uri, serivisi.</p></div><div class="ein"><input id="mInp" placeholder="Baza AI ya shop yawe..."><button onclick="askMerchant()">Ohereza</button><button onclick="mic()" style="background:#22c55e;color:#fff">🎤</button></div></div>'
+  +'<h3 style="margin-top:14px">📊 Dashboard yawe — Iyawe bwite</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px">Wungutse<small style="display:block;color:#aaa">Profit</small><b style="color:'+(profit>=0?'#22c55e':'#ef4444')+';font-size:20px">'+profit.toLocaleString()+' RWF</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px">Wahombye / Ideni<small style="display:block;color:#aaa">Loss / Debt</small><b style="color:#ef4444;font-size:20px">'+debt.toLocaleString()+' RWF</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px">Imisoro 18%<small style="display:block;color:#aaa">Tax — 15th</small><b style="color:#f5c542;font-size:20px">'+tax.toLocaleString()+' RWF</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px">Revenue<small style="display:block;color:#aaa">Amafaranga yinjiye</small><b style="color:#22c55e;font-size:20px">'+rev.toLocaleString()+' RWF</b></div></div>'
+  +'<h3 style="margin-top:14px">📈 Ibyerekezo — Trends</h3><div style="background:#0b1220;border-radius:14px;padding:12px">Revenue: <div style="background:#333;height:14px;border-radius:7px"><div style="width:'+Math.min(100,rev/1000)+'% ;height:14px;background:#22c55e;border-radius:7px"></div></div>Profit: <div style="background:#333;height:14px;border-radius:7px;margin-top:6px"><div style="width:'+Math.min(100,Math.max(0,profit/1000))+'%;height:14px;background:#f5c542;border-radius:7px"></div></div>Tax: <div style="background:#333;height:14px;border-radius:7px;margin-top:6px"><div style="width:'+Math.min(100,tax/1000)+'%;height:14px;background:#ef4444;border-radius:7px"></div></div></div>'
+  +'<h3 style="margin-top:14px">💳 Uzishyura ryari?</h3><div style="background:#0b1220;border-radius:14px;padding:12px">🧾 Imisoro: Itariki 15 — '+tax.toLocaleString()+' RWF<br>⚠️ Ideni: Itariki 30 — '+debt.toLocaleString()+' RWF<br>📦 Abatanga ibicuruzwa: Itariki 5 — '+Math.round(cost).toLocaleString()+' RWF</div>';
+  let mi=document.getElementById('mInp'); if(mi) mi.addEventListener('keydown',function(e){if(e.key==='Enter')askMerchant();});
+}
+function askMerchant(){
+  let i=document.getElementById('mInp'); let txt=i.value.trim(); if(!txt) return;
+  let c=document.getElementById('mChat'); c.innerHTML+='<p><b>👤 Wowe:</b> '+txt+'</p>';
+  let ans=merchantAIAnswer(txt); c.innerHTML+='<p><b>🤖 AI ya Shop:</b> '+ans+'</p>'; i.value=''; c.scrollTop=c.scrollHeight; speak(ans);
+}
+function showAdminDash(){
+  let prods=JSON.parse(localStorage.getItem('elyse_products')||'[]');
+  let orders=JSON.parse(localStorage.getItem('elyse_orders')||'[]');
+  let trips=JSON.parse(localStorage.getItem('elyse_trips')||'[]');
+  let att=JSON.parse(localStorage.getItem('elyse_attendance')||'[]');
+  let biz=JSON.parse(localStorage.getItem('elyse_business')||'{}');
+  let main=document.getElementById('main');
+  main.innerHTML='<h3>🔐 Dashboard yacu — Admin — IHISHWE</h3><p style="color:#aaa">Iyi ni iyacu gusa — Umucuruzi ntayibona.</p>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px;cursor:pointer" onclick="alert(\'Business Dashboard: '+ (biz.name||'Nta business') +'\nProducts: '+prods.length+'\nOrders: '+orders.length+'\')">📊 Business Dashboard<small style="display:block;color:#aaa">Gen. Ubucuruzi</small><b>'+prods.length+' Products</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px;cursor:pointer" onclick="alert(\'Users Dashboard: Attendance '+att.length+'\')">👥 Users Dashboard<small style="display:block;color:#aaa">Gen. Abantu</small><b>'+att.length+' Attendance</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px;cursor:pointer" onclick="alert(\'Transport Dashboard: Trips '+trips.length+'\')">🚕 Transport Dashboard<small style="display:block;color:#aaa">Gen. Ingendo</small><b>'+trips.length+' Trips</b></div>'
+  +'<div style="background:#0b1220;border-radius:14px;padding:12px;cursor:pointer" onclick="alert(\'Finance Dashboard: Orders '+orders.length+'\')">💰 Finance Dashboard<small style="display:block;color:#aaa">Gen. Amafaranga</small><b>'+orders.length+' Orders</b></div></div>'
+  +'<h3 style="margin-top:14px">🔔 Notifications — Mu ndimi 4</h3><div style="background:#0b1220;border-radius:14px;padding:12px">'+elyseNotify().map(n=>'<p>'+n+'</p>').join('')+'</div>'
+  +'<button onclick="location.href=\'admin.html\'" style="background:#f5c542;margin-top:10px">🔐 Jya muri Admin Yuzuye</button>';
+}
+// ONGERA BUTO ZO HEJURU — NTIBISENYE IZISANZWE
+document.addEventListener('DOMContentLoaded',function(){
+  setTimeout(function(){
+    let tabs=document.querySelector('.tabs'); if(!tabs||document.getElementById('tabMerchant')) return;
+    let b1=document.createElement('button'); b1.id='tabMerchant'; b1.textContent='🏪 Shop Yanjye'; b1.onclick=function(){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b1.classList.add('on');showMerchant();};
+    let b2=document.createElement('button'); b2.id='tabAdminDash'; b2.textContent='🔐 Admin Dash'; b2.onclick=function(){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b2.classList.add('on');showAdminDash();};
+    let b3=document.createElement('button'); b3.id='tabNotif'; b3.textContent='🔔 Notifications'; b3.onclick=function(){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b3.classList.add('on');let main=document.getElementById('main');main.innerHTML='<h3>🔔 Notifications</h3><div style="background:#0b1220;border-radius:14px;padding:12px">'+elyseNotify().map(n=>'<p>'+n+'</p>').join('')+'</div><p style="color:#aaa">Hindura ururimi hejuru — Notifications zihinduka.</p>';};
+    tabs.appendChild(b1); tabs.appendChild(b2); tabs.appendChild(b3);
+  },600);
+});
+</script>
 </body>
 </html>
