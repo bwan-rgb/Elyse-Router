@@ -47,7 +47,7 @@ let ELYSE_PI=0,ELYSE_CI=0,ELYSE_DEL=false;
 function elyseType(){let inp=document.getElementById('elyseInp');if(!inp){setTimeout(elyseType,500);return;}if(document.activeElement===inp){inp.placeholder='Andika hano...';setTimeout(elyseType,1000);return;}let full=ELYSE_PROMPTS[ELYSE_PI];if(!ELYSE_DEL){ELYSE_CI++;if(ELYSE_CI>=full.length){ELYSE_DEL=true;setTimeout(elyseType,1500);inp.placeholder=full;return;}}else{ELYSE_CI--;if(ELYSE_CI<=0){ELYSE_DEL=false;ELYSE_PI=(ELYSE_PI+1)%ELYSE_PROMPTS.length;}}inp.placeholder=full.substring(0,ELYSE_CI)+'|';setTimeout(elyseType,ELYSE_DEL?20:55);}
 document.addEventListener('DOMContentLoaded',function(){elyseRender();});
 </script>
-</body>
+</script>
 // BYOSE RIMWE: URURIMI + IJWI + IFOTO + GUSHIMIRA
 let _b=elyseBrain;
 elyseBrain=function(txt){
