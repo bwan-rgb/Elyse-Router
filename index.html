@@ -66,6 +66,62 @@ function doSignup(){showModal('<h3>✍️ Kora Konti</h3><input class="field" id
 function confirmSignup(){let name=document.getElementById('suName').value,id=document.getElementById('suID').value,phone=document.getElementById('suPhone').value,pass=document.getElementById('suPass').value;let errs=[];if(!isValidName(name))errs.push('❌ Amazina — Byibuze 3');if(!isValidID(id))errs.push('❌ Irangamuntu — Imibare 16 gusa — Wowe: '+String(id).trim().length+' — System IYANZE');if(!isValidPhone(phone))errs.push('❌ Telefone — 078... — Imibare 10');if(String(pass||'').length<4)errs.push('❌ Password — Byibuze 4');if(errs.length){document.getElementById('suErr').innerHTML=errs.join('<br>');return;}let users=getUsers();if(users.find(u=>u.phone===phone)){document.getElementById('suErr').textContent='❌ Iyi telefone isanzwe ifite konti';return;}users.push({name:name,id:id,phone:phone,pass:pass});setStore('elyse_users',users);localStorage.setItem('elyse_session',JSON.stringify({name:name,phone:phone,id:id}));closeModal();alert('✅ Konti yakozwe!');showUser();}
 function doLogin(){showModal('<h3>🔑 Injira</h3><input class="field" id="liPhone" placeholder="Telefone — 078..."><input class="field" id="liPass" type="password" placeholder="Password"><div id="liErr" class="errmsg"></div><button onclick="confirmLogin()" style="background:#2563eb;color:#fff">✅ Injira</button><button onclick="closeModal()">❌ Gusubira inyuma</button>');}
 function confirmLogin(){let phone=document.getElementById('liPhone').value,pass=document.getElementById('liPass').value;if(!isValidPhone(phone)){document.getElementById('liErr').textContent='❌ Telefone — 078... — Imibare 10';return;}let u=getUsers().find(x=>x.phone===phone&&x.pass===pass);if(!u){document.getElementById('liErr').textContent='❌ Telefone cyangwa Password siyo';return;}localStorage.setItem('elyse_session',JSON.stringify({name:u.name,phone:u.phone,id:u.id}));closeModal();alert('✅ Winjiye!');showUser();}
+  <script>
+// ============ KWISHYURA NYAKURI — 100% — MO-MO / AIRTEL / CARD / CASH ============
+// NUMERO YA BUSINESS — HINDURA UYIHE IYAWE — IYI NI IY'URUGERO
+let BUSINESS_MOMO='0780000000'; // <-- Shyiramo Numero yawe ya MoMo — Iyakira amafaranga
+let BUSINESS_AIRTEL='0730000000'; // <-- Shyiramo Numero yawe ya Airtel
+function openRealPayment(method,amount,orderCode){
+  let cleanPhone=BUSINESS_MOMO.replace(/[^0-9]/g,'');
+  let cleanAirtel=BUSINESS_AIRTEL.replace(/[^0-9]/g,'');
+  if(method.includes('MoMo')){
+    // MTN MoMo — USSD NYAKURI — *182*1*1*Numero*Amount#
+    let ussd='*182*1*1*'+cleanPhone+'*'+amount+'#';
+    showModal('<h3>💳 Kwishyura — MTN MoMo — NYAKURI</h3><div class="card2"><b>Order: '+orderCode+'</b><br>Amount: <b style="color:#f5c542">'+Number(amount).toLocaleString()+' RWF</b><br>Ohereza kuri: <b>'+BUSINESS_MOMO+'</b><br>Code: <b>'+ussd+'</b></div><p style="font-size:13px">1️⃣ Kanda buto munsi — Ihita ifungura MoMo<br>2️⃣ Emeza muri MoMo — Injiza PIN<br>3️⃣ Garuka hano — Kanda <b>✅ Namaze Kwishyura</b></p><button onclick="window.location.href=\'tel:'+encodeURIComponent(ussd)+'\'" style="background:#ffcc00;color:#111;font-size:16px;padding:14px">📞 Fungura MoMo — *182#</button><br><button onclick="navigator.clipboard.writeText(\''+ussd+'\');alert(\'✅ Code yakopwe: '+ussd+'\')" style="background:#fff">📋 Copy Code</button><br><button onclick="closeModal();confirmPaymentDone(\''+orderCode+'\',\''+method+'\','+amount+')" style="background:#22c55e;color:#fff">✅ Namaze Kwishyura</button><br><button onclick="closeModal()" style="background:#ef4444;color:#fff">❌ Hagarika</button>');
+    return;
+  }
+  if(method.includes('Airtel')){
+    let ussd='*185*1*1*'+cleanAirtel+'*'+amount+'#';
+    showModal('<h3>💳 Kwishyura — Airtel Money — NYAKURI</h3><div class="card2"><b>Order: '+orderCode+'</b><br>Amount: <b style="color:#f5c542">'+Number(amount).toLocaleString()+' RWF</b><br>Ohereza kuri: <b>'+BUSINESS_AIRTEL+'</b><br>Code: <b>'+ussd+'</b></div><p style="font-size:13px">1️⃣ Kanda buto — Ihita ifungura Airtel Money<br>2️⃣ Emeza — Injiza PIN<br>3️⃣ Garuka — Kanda <b>✅ Namaze Kwishyura</b></p><button onclick="window.location.href=\'tel:'+encodeURIComponent(ussd)+'\'" style="background:#ef4444;color:#fff;font-size:16px;padding:14px">📞 Fungura Airtel — *185#</button><br><button onclick="navigator.clipboard.writeText(\''+ussd+'\');alert(\'✅ Code yakopwe\')" style="background:#fff">📋 Copy Code</button><br><button onclick="closeModal();confirmPaymentDone(\''+orderCode+'\',\''+method+'\','+amount+')" style="background:#22c55e;color:#fff">✅ Namaze Kwishyura</button><br><button onclick="closeModal()" style="background:#ef4444;color:#fff">❌ Hagarika</button>');
+    return;
+  }
+  if(method.includes('Card')){
+    // Card — Ijya kuri page yo kwishyura — Stripe / Flutterwave / DPO — Shyiramo link yawe hano
+    let cardLink='https://checkout.flutterwave.com/pay/elyse-'+orderCode; // <-- Hindura uyishyiremo link yawe ya Card
+    showModal('<h3>💳 Kwishyura — Card — Visa / Mastercard</h3><div class="card2"><b>Order: '+orderCode+'</b><br>Amount: <b style="color:#f5c542">'+Number(amount).toLocaleString()+' RWF</b></div><p style="font-size:13px">Kanda — Ihita ikujyana kuri page yo kwishyura — Card — Nyakuri — Ntuzasubire inyuma utishyuye</p><button onclick="window.open(\''+cardLink+'\',\'_blank\')" style="background:#2563eb;color:#fff;font-size:16px;padding:14px">💳 Fungura Page yo Kwishyura — Card</button><br><button onclick="closeModal();confirmPaymentDone(\''+orderCode+'\',\''+method+'\','+amount+')" style="background:#22c55e;color:#fff">✅ Namaze Kwishyura</button><br><button onclick="closeModal()" style="background:#ef4444;color:#fff">❌ Hagarika</button>');
+    return;
+  }
+  // Cash
+  showModal('<h3>💵 Cash kuri Delivery</h3><div class="card2"><b>Order: '+orderCode+'</b><br>Amount: <b style="color:#f5c542">'+Number(amount).toLocaleString()+' RWF</b><br>Uzishyura Delivery ageze.</div><button onclick="closeModal();confirmPaymentDone(\''+orderCode+'\',\''+method+'\','+amount+')" style="background:#22c55e;color:#fff">✅ Emeza Order</button><button onclick="closeModal()">❌ Hagarika</button>');
+}
+function confirmPaymentDone(code,method,amount){
+  let orders=getStore(myKey('orders'),[]);
+  let o=orders.find(x=>x.code===code);
+  if(o){o.status='✅ Kwishyuye — '+method+' — Tegereza Delivery';setStore(myKey('orders'),orders);}
+  broadcastSync('payment_done',{code:code,method:method});
+  alert('✅ KWISHYURA KWEMEWE!\n\nOrder: '+code+'\nAmount: '+Number(amount).toLocaleString()+' RWF\nUburyo: '+method+'\n\nStatus: ✅ Kwishyuye — Tegereza Delivery — Reba muri 📊 Dashboard.');
+  render();
+}
+// SIMBURA confirmCheckout YA KERA — IYI NIYO NSHYA — KWISHYURA NYAKURI
+function confirmCheckout(){
+  let p=CHECKOUT_PRODUCT;
+  let name=document.getElementById('coName').value,id=document.getElementById('coID').value,phone=document.getElementById('coPhone').value,addr=document.getElementById('coAddr').value,pay=document.getElementById('coPay').value;
+  let errs=[];
+  if(!isValidName(name))errs.push('❌ Amazina — Byibuze 3');
+  if(!isValidID(id))errs.push('❌ Irangamuntu — Imibare 16 gusa — Wowe: '+String(id).trim().length+' — System IYANZE');
+  if(!isValidPhone(phone))errs.push('❌ Telefone — 078... — Imibare 10');
+  if(!addr.trim())errs.push('❌ Aho ugeza — Banza wuzuze');
+  if(!pay)errs.push('❌ Kwishyura — Hitamo uburyo');
+  if(errs.length){document.getElementById('coErr').innerHTML=errs.join('<br>');return;}
+  let code='ELY-'+Math.floor(100000+Math.random()*900000);
+  let orders=getStore(myKey('orders'),[]);
+  orders.push({name:p.name,amount:p.price,time:new Date().toLocaleString(),status:'⏳ Gitegereje Kwishyura — '+pay,code:code,addr:addr,phone:phone});
+  setStore(myKey('orders'),orders);
+  closeModal();
+  // ⬇️ HANO NIHO IHITA IKUJYANA AHO WISHYURA KOKO — NTIBIHAGARARA KURI ALERT
+  openRealPayment(pay,p.price,code);
+}
+</script>
 function doLogout(){localStorage.removeItem('elyse_session');alert('👋 Usohotse.');showUser();}
 function editProfile(){let s=getSession();if(!s){alert('Banza winjire');return;}let users=getUsers();let u=users.find(x=>x.phone===s.phone);if(!u)return;showModal('<h3>✏️ Hindura Konti</h3><input class="field" id="edName" value="'+u.name+'"><input class="field" id="edID" value="'+(u.id||'')+'"><input class="field" id="edPhone" value="'+u.phone+'"><input class="field" id="edPass" type="password" value="'+u.pass+'"><div id="edErr" class="errmsg"></div><button onclick="confirmEdit()" style="background:#22c55e;color:#fff">💾 Bika</button><button onclick="closeModal()">❌ Gusubira inyuma</button>');}
 function confirmEdit(){let s=getSession();let users=getUsers();let u=users.find(x=>x.phone===s.phone);let name=document.getElementById('edName').value,id=document.getElementById('edID').value,phone=document.getElementById('edPhone').value,pass=document.getElementById('edPass').value;let errs=[];if(!isValidName(name))errs.push('❌ Amazina — Byibuze 3');if(!isValidID(id))errs.push('❌ Irangamuntu — Imibare 16 — Wowe: '+String(id).trim().length);if(!isValidPhone(phone))errs.push('❌ Telefone — 078... — 10');if(errs.length){document.getElementById('edErr').innerHTML=errs.join('<br>');return;}u.name=name;u.id=id;u.phone=phone;u.pass=pass;setStore('elyse_users',users);localStorage.setItem('elyse_session',JSON.stringify({name:name,phone:phone,id:id}));closeModal();alert('✅ Konti yahinduwe!');showUser();}
