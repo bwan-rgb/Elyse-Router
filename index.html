@@ -238,5 +238,65 @@ document.addEventListener('DOMContentLoaded',function(){loadChats();render();sho
 let PROMPTS=['Murakaza neza kuri Elyse...','Nshaka website ya hotel...','I want a website...'];let PI=0,CI=0,DEL=false;
 function type(){let inp=document.getElementById('inp');if(!inp){setTimeout(type,500);return;}if(document.activeElement===inp){inp.placeholder='Andika hano...';setTimeout(type,1000);return;}let full=PROMPTS[PI];if(!DEL){CI++;if(CI>=full.length){DEL=true;setTimeout(type,1500);inp.placeholder=full;return;}}else{CI--;if(CI<=0){DEL=false;PI=(PI+1)%PROMPTS.length;}}inp.placeholder=full.substring(0,CI)+'|';setTimeout(type,DEL?20:55);}
 </script>
+  <script>
+// ============ ELYSE CORE API — UBWONGO BUNINI — API KEY ============
+// 1. KORA API KEY YAWE — IGENZURA BYOSE
+function makeAPIKey(){
+  let s=getSession();
+  let owner=s?s.name:'Elyse';
+  let key='ELYSE-'+Math.random().toString(36).slice(2,10).toUpperCase()+'-'+Math.random().toString(36).slice(2,10).toUpperCase()+'-'+Date.now().toString().slice(-6);
+  let keys=getStore('elyse_api_keys',[]);
+  keys.push({key:key,owner:owner,created:new Date().toLocaleString(),uses:0,active:true,can:['ai','chat','pay','stock','booking','dashboard']});
+  setStore('elyse_api_keys',keys);
+  localStorage.setItem('elyse_api_key',key);
+  return key;
+}
+function showAPIKeys(){
+  let keys=getStore('elyse_api_keys',[]);
+  if(!keys.length){let k=makeAPIKey();keys=getStore('elyse_api_keys',[]);}
+  let html='<h3>🔑 API Keys — Elyse Core</h3><p style="font-size:12px;color:#aaa">Iyi key ni yo ibindi bintu bizakoresha — Website nto, Shop nto, Hotel nto — Byinjira muri Core.</p>'
+  +keys.map((k,i)=>'<div class="card2">🔑 <b style="font-size:13px;word-break:break-all">'+k.key+'</b><br><small>Nyira: '+k.owner+' • Yakoze: '+k.created+' • Yakoreshejwe: '+k.uses+' • '+(k.active?'🟢 Active':'🔴 Off')+'</small><br><button onclick="navigator.clipboard.writeText(\''+k.key+'\');alert(\'✅ API Key yakopwe\')" style="background:#fff">📋 Copy</button><button onclick="toggleKey('+i+')" style="background:#f5c542">'+(k.active?'⏸️ Hagarika':'▶️ Fungura')+'</button><button onclick="deleteKey('+i+')" style="background:#ef4444;color:#fff">🗑️ Siba</button></div>').join('')
+  +'<button onclick="makeAPIKey();showAPIKeys()" style="background:#22c55e;color:#fff">➕ Kora API Key nshya</button><br><button onclick="closeModal()">❌ Funga</button>'
+  +'<div class="card2" style="margin-top:10px"><b>📖 Uko ibindi bintu biyikoresha:</b><br><small style="font-size:12px">fetch("https://elyse-router.netlify.app/api",{headers:{"X-Elyse-Key":"'+(keys[0]?keys[0].key:'ELYSE-...')+'"}})</small></div>';
+  showModal(html);
+}
+function toggleKey(i){let keys=getStore('elyse_api_keys',[]);keys[i].active=!keys[i].active;setStore('elyse_api_keys',keys);showAPIKeys();}
+function deleteKey(i){if(!confirm('Ushaka gusiba iyi key? Ibindi bintu biyikoresha bizahita bihagarara.'))return;let keys=getStore('elyse_api_keys',[]);keys.splice(i,1);setStore('elyse_api_keys',keys);showAPIKeys();}
+// 2. GENZURA KEY — Niba ariyo — Emeza — Niba atariyo — Anga
+function checkAPIKey(key){
+  let keys=getStore('elyse_api_keys',[]);
+  let found=keys.find(k=>k.key===key&&k.active);
+  if(!found)return {ok:false,error:'❌ API Key siyo cyangwa yahagaritswe'};
+  found.uses++;setStore('elyse_api_keys',keys);
+  return {ok:true,owner:found.owner,can:found.can};
+}
+// 3. API — Ibindi bintu byinjiramo — AI / Stock / Booking / Kwishyura
+function elyseAPI(action,data,key){
+  let check=checkAPIKey(key);
+  if(!check.ok)return check;
+  if(action==='ai'){return {ok:true,answer:brain(String(data.q||''))};}
+  if(action==='stock'){let prods=getStore('elyse_products',[]);return {ok:true,stock:prods.map(p=>({name:p.name,price:p.price,desc:p.desc}))};}
+  if(action==='rooms'){let rooms=getStore('elyse_hotel_rooms',[]);return {ok:true,rooms:rooms};}
+  if(action==='orders'){let orders=getStore(myKey('orders'),[]);return {ok:true,orders:orders};}
+  if(action==='pay'){return {ok:true,pay:'Fungura MoMo *182*1*1*'+'0780000000'+'*'+data.amount+'#',order:'ELY-'+Math.floor(100000+Math.random()*900000)};}
+  return {ok:false,error:'Action itazwi: '+action};
+}
+// 4. Buto — Reba API Keys — Shyira muri Dashboard / Business
+let _origRender2=render;
+render=function(){
+  _origRender2();
+  // Ongeramo buto ya API Key — Iyo uri muri Dashboard cyangwa Business
+  if(TAB==='dash'||TAB==='biz'){
+    let main=document.getElementById('main');
+    if(main&&!document.getElementById('apiKeyBtn')){
+      let b=document.createElement('button');
+      b.id='apiKeyBtn';b.textContent='🔑 API Keys — Igenzura Ibindi Bintu';
+      b.style.cssText='background:#f5c542;margin-top:10px';
+      b.onclick=showAPIKeys;
+      main.appendChild(b);
+    }
+  }
+};
+</script>
 </body>
 </html>
