@@ -106,5 +106,52 @@ function quick(v){document.getElementById('q').value=v;send();}
   if(s.guard==='off'){let g=document.querySelector('.guard');if(g)g.style.display='none';}
 })();
 </script>
+  <style>
+.agent-box{border:1px solid #222;background:#111c33;border-radius:14px;margin:10px 0;overflow:hidden}
+.agent-head{padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.agent-head small{color:#f5c542}
+.agent-body{display:none;padding:0 14px 14px}
+.agent-box.open .agent-body{display:block}
+.agent-box.open .agent-head{background:#1e2a4a}
+.agent-chat{background:#0b1220;border-radius:10px;padding:10px;max-height:220px;overflow-y:auto;margin:8px 0}
+.agent-chat p{margin:6px 0}
+.agent-input{display:flex;gap:6px}
+.agent-input input{flex:1;padding:10px;border-radius:8px;border:0}
+.agent-input button{background:#f5c542;border:0;border-radius:8px;padding:10px 14px;font-weight:bold}
+.agent-mini{font-size:13px;color:#aaa}
+</style>
+<script>
+let AGENTS={
+'Kubaka':'Ndi Agent yo Kubaka 🏗️. Mbwira ushaka kubaka iki: Website, App, cyangwa Hotel? Ndagufasha ku biciro n\'intambwe.',
+'Ubucuruzi':'Ndi Agent y\'Ubucuruzi 💰. Mbwira ubucuruzi bwawe: Hotel, Ishuri, Iduka? Ndagufasha kuri plan, abakiriya, n\'inyungu.',
+'Ubuzima':'Ndi Agent y\'Ubuzima 🏥. Mbwira ikibazo cyawe muri rusange. Niba ari ibyihutirwa, hamagara ambulance 912.',
+'Imibereho':'Ndi Agent y\'Imibereho 🏠. Mbwira ibyo ukeneye buri munsi: amafaranga, ingendo, akazi? Ndagufasha gutegura.'
+};
+function elyseAsk(key,inputId,chatId){
+  let inp=document.getElementById(inputId);
+  let txt=inp.value.trim(); if(!txt) return;
+  let chat=document.getElementById(chatId);
+  chat.innerHTML+='<p><b>👤 Wowe:</b> '+txt+'</p>';
+  let low=txt.toLowerCase();
+  let ans=AGENTS[key]||'Ndagufasha.';
+  if(low.includes('biciro')||low.includes('amafaranga')) ans='💰 Ku biciro: Website nto itangira 50,000 RWF, Website nini 200,000 RWF+. Mbwira ubunini ushaka ngukorere devis.';
+  if(low.includes('hotel')) ans='🏨 Hotel: Ndagufasha kuri booking, menu, abakozi, n\'abakiriya. Ubishaka kuba muri Kigali he?';
+  if(low.includes('ishuri')) ans='📚 Ishuri: Ndagufasha kuri kwandikisha abana, amasomo, n\'itumanaho n\'ababyeyi.';
+  if(low.includes('muraho')||low.includes('bite')) ans='👋 Muraho neza! Ndi hano kugufasha. Mbwira icyo ukeneye uyu munsi.';
+  chat.innerHTML+='<p><b>💎 Elyse:</b> '+ans+'</p>';
+  inp.value=''; chat.scrollTop=chat.scrollHeight;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  let cards=[...document.querySelectorAll('.agent,.card')].filter(c=>/Kubaka|Ubucuruzi|Ubuzima|Imibereho/.test(c.textContent));
+  cards.forEach((card,i)=>{
+    let title=card.textContent.trim().split('\n')[0]||'Agent';
+    let key=['Kubaka','Ubucuruzi','Ubuzima','Imibereho'].find(k=>title.includes(k))||'Kubaka';
+    let body=card.innerHTML;
+    let box=document.createElement('div'); box.className='agent-box';
+    box.innerHTML='<div class="agent-head" onclick="this.parentElement.classList.toggle(\'open\');document.querySelectorAll(\'.agent-box\').forEach(b=>{if(b!==this.parentElement)b.classList.remove(\'open\')})"><span>'+title+'</span><small>▼ Fungura</small></div><div class="agent-body"><div class="agent-mini">'+body+'</div><div class="agent-chat" id="chat'+i+'"><p><b>💎 Elyse:</b> Murakaza neza muri '+key+'. Mbwira icyo ukeneye.</p></div><div class="agent-input"><input id="inp'+i+'" placeholder="Andika hano..."><button onclick="elyseAsk(\''+key+'\',\'inp'+i+'\',\'chat'+i+'\')">Ohereza</button></div></div>';
+    card.replaceWith(box);
+  });
+});
+</script>
 </body>
 </html>
