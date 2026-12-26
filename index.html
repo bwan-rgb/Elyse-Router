@@ -298,5 +298,58 @@ render=function(){
   }
 };
 </script>
+  <script>
+// ============ HUZA OLLAMA + LM STUDIO NA ELYSE CORE — LOCAL 100% ============
+async function askOllama(question){
+  try{
+    let res=await fetch('http://localhost:11434/api/generate',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'llama3.2',prompt:'Uri Elyse AI. Subiza mu rurimi nabajije. Ikibazo: '+question,stream:false})
+    });
+    let data=await res.json();
+    return {ok:true,answer:data.response,source:'Ollama — Llama 3.2'};
+  }catch(e){return {ok:false,error:'Ollama ntiyafungutse — Fungura CMD: set OLLAMA_ORIGINS=* && ollama serve'};}
+}
+async function askLMStudio(question){
+  try{
+    let res=await fetch('http://localhost:1234/v1/chat/completions',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'local-model',messages:[{role:'system',content:'Uri Elyse AI. Subiza mu rurimi nabajije.'},{role:'user',content:question}]})
+    });
+    let data=await res.json();
+    return {ok:true,answer:data.choices[0].message.content,source:'LM Studio — Mistral/Llama'};
+  }catch(e){return {ok:false,error:'LM Studio ntiyafungutse — Fungura LM Studio → Developer → Start Server'};}
+}
+// CORE IHITAMO — Gerageza Ollama — Niba yanze — LM Studio — Niba byanze — Local Rules
+async function askCore(question){
+  let a=await askOllama(question);
+  if(a.ok)return a;
+  let b=await askLMStudio(question);
+  if(b.ok)return b;
+  return {ok:true,answer:localBrain(question),source:'Local Rules — Ibyo wayigishije'};
+}
+async function testBothAI(){
+  showModal('<h3>🧪 Test — Ollama + LM Studio</h3><div id="testOut">⏳ Ndimo kugerageza byombi...</div><button onclick="closeModal()">❌ Funga</button>');
+  let out=document.getElementById('testOut');
+  let a=await askOllama('Muraho, uri nde? Subiza mu Kinyarwanda — Mugufi.');
+  out.innerHTML='<div class="card2"><b>1️⃣ Ollama:</b><br>'+(a.ok?'✅ IRAKORA<br>'+a.answer:'❌ '+a.error)+'</div>';
+  let b=await askLMStudio('Muraho, uri nde? Subiza mu Kinyarwanda — Mugufi.');
+  out.innerHTML+='<div class="card2" style="margin-top:8px"><b>2️⃣ LM Studio:</b><br>'+(b.ok?'✅ IRAKORA<br>'+b.answer:'❌ '+b.error)+'</div>';
+  out.innerHTML+='<div class="card2" style="margin-top:8px">🧠 <b>Core:</b> Niba imwe ikora — Core izayikoresha — Niba byombi bikora — Core ihitamo — Niba byanze — Local Rules ikora.</div>';
+}
+// Buto — Test — Muri AI Tab
+let _origRender6=render;
+render=function(){
+  _origRender6();
+  if(TAB==='ai'){
+    let main=document.getElementById('main');
+    if(main&&!document.getElementById('testAIBtn')){
+      let div=document.createElement('div');
+      div.innerHTML='<div class="card2" style="margin-top:10px;border:2px solid #f5c542"><b>🧪 Tugerageze Ollama + LM Studio</b><br><small>Local 100% — Nta kumviriza — Amakuru aguma kuri machine</small><br><button id="testAIBtn" onclick="testBothAI()" style="background:#f5c542">🧪 Gerageza Byombi</button><button onclick="askCore(prompt(\'Baza Core:\')).then(r=>alert(r.source+\':\\n\\n\'+r.answer))" style="background:#22c55e;color:#fff">🧠 Baza Core</button></div>';
+      main.appendChild(div);
+    }
+  }
+};
+</script>
 </body>
 </html>
