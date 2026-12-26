@@ -1,154 +1,49 @@
-<!DOCTYPE html>
-<html lang="rw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elyse Router — Kigali</title>
-<script src="elyse-engine.js"></script>
-  <script src="auth.js"></script>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#04150e;color:#fff}
-header{text-align:center;padding:25px 15px;background:linear-gradient(#062d1d,#04150e)}
-.logo{font-size:64px;cursor:pointer;user-select:none}
-h1{color:#f5c542;letter-spacing:3px;margin:5px}
-.sub{color:#b7e4c7}
-.map{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:15px}
-.card{background:#0a3d27;border:1px solid #f5c542;border-radius:16px;padding:16px;width:150px;text-align:center;cursor:pointer}
-.card:hover{background:#0f5a3a}
-#chat{max-width:800px;margin:auto;padding:15px;height:45vh;overflow:auto}
-.msg{padding:14px;border-radius:16px;margin:10px 0;white-space:pre-wrap;line-height:1.6}
-.me{background:#14532d;margin-left:15%}
-.ai{background:#fff;color:#111;margin-right:15%}
-.bar{max-width:800px;margin:auto;display:flex;gap:10px;padding:15px}
-input{flex:1;padding:16px;border-radius:30px;border:none;font-size:16px}
-button{background:#f5c542;border:none;padding:16px 22px;border-radius:30px;font-weight:bold;cursor:pointer}
-#control{display:none;max-width:700px;margin:20px auto;background:#fff;color:#111;padding:20px;border-radius:20px}
-.guard{text-align:center;color:#7CFC9A;font-size:14px;padding:8px}
-</style>
-</head>
-<body>
-
-<header>
-<div style="display:flex;justify-content:center"><div id="logo" style="width:120px;height:120px;border-radius:50%;overflow:hidden;border:3px solid #f5c542;cursor:pointer;animation:spin 12s linear infinite"><img src="logo.jpg" style="width:100%;height:100%;object-fit:cover"></div></div><style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
-<h1>ELYSE ROUTER</h1>
-<div class="sub">System nshya ya Kigali — Iyobora kugeza ku munota wa nyuma</div>
-  <div id="authBar" style="margin-top:15px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button onclick="elyseSignup()" style="background:#22c55e;color:#fff">YIYANDIKISHE</button><button onclick="elyseLogin()" style="background:#2563eb;color:#fff">INJIRA</button><button onclick="elyseLogout()" style="background:#fff;color:#111">SOHOKA</button></div><div id="userBar" style="margin-top:10px;color:#f5c542;font-weight:bold"></div><script>let u=window.elyseCurrent?elyseCurrent():null;if(u)document.getElementById('userBar').textContent="👋 Murakaza neza, "+u.name;</script>
-<div class="guard">🛡️ Guardians bariho 24/7 — System irinzwe</div>
-</header>
-
-<div class="map">
-<div class="card" onclick="quick('Nshaka kubaka website')">🏗️<br><b>Kubaka</b><br>Website / App</div>
-<div class="card" onclick="quick('Nshaka gutangira business')">💰<br><b>Ubucuruzi</b><br>Hotel / Ishuri</div>
-<div class="card" onclick="quick('Ndarwaye')">🏥<br><b>Ubuzima</b><br>Inama</div>
-<div class="card" onclick="quick('Nkeneye ubufasha mu mibereho')">🏠<br><b>Imibereho</b><br>Buri munsi</div>
-</div>
-
-<div id="chat">
-<div class="msg ai">👋 Murakaza neza kuri Elyse Router
-
-Ndi system nshya — Yubatswe i Kigali.
-Mbwira icyo ushaka — Nzakuyobora intambwe ku ntambwe, kugeza ku munota wa nyuma.
-
-Urugero: "Nshaka gutangira business" cyangwa "Nshaka website ya hotel"</div>
-</div>
-
-<div class="bar">
-<input id="q" placeholder="Ohereza kuri Elyse..." onkeydown="if(event.key=='Enter')send()">
-<button onclick="send()">OHEREZA ↑</button>
-</div>
-
-<div id="control">
-<h2>💎 Elyse Control</h2>
-<p>Ubu ni ahantu hawe bwite gusa.</p>
-<p>🔔 <b>Elyse Agent:</b> Nta PENDING nshya ubu.</p>
-<p>🛡️ <b>Guardians:</b> System iri meza.</p>
-<p>👥 <b>Abakoresha:</b> Reba muri config / localStorage.</p>
-<button onclick="document.getElementById('control').style.display='none'">Funga</button>
-</div>
-
-<script>
-let taps=0,timer;
-document.getElementById('logo').onclick=function(){
-  taps++; clearTimeout(timer);
-  timer=setTimeout(()=>taps=0,2000);
-  if(taps>=5){
-    taps=0;
-    let pin=prompt("Shyiramo PIN yawe y'ibanga:");
-    if(pin==="4826"){document.getElementById('control').style.display='block';window.scrollTo(0,document.body.scrollHeight);}
-    else if(pin) alert("PIN si yo. Guardian yabimenye.");
-  }
-};
-function add(text,cls){
-  let d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
-  document.getElementById('chat').appendChild(d);
-  document.getElementById('chat').scrollTop=999999;
-}
-function send(){
-  let v=document.getElementById('q').value.trim(); if(!v)return;
-  add(v,'me'); document.getElementById('q').value='';
-  setTimeout(()=>add(window.ELYSE.ask(v),'ai'),400);
-}
-function quick(v){document.getElementById('q').value=v;send();}
-</script>
-  <script>
-(function(){
-  let cont=JSON.parse(localStorage.getItem('elyse_content')||'{}');
-  let s=JSON.parse(localStorage.getItem('elyse_settings')||'{}');
-  let logo=localStorage.getItem('elyse_logo');
-  if(s.maint==='on'){document.body.innerHTML='<div style="text-align:center;padding:60px 20px;color:#fff;background:#0b1220;min-height:100vh"><h1 style="color:#f5c542">💎 ELYSE ROUTER</h1><h2>🔧 Maintenance</h2><p>System irimo gukosorwa — Subira mu kanya.</p><a href="admin.html" style="color:#f5c542">Admin</a></div>';return;}
-  if(cont.title){document.querySelectorAll('h1').forEach(e=>e.textContent=cont.title);}
-  if(cont.sub){let ps=document.querySelectorAll('p');if(ps[0])ps[0].textContent=cont.sub;}
-  if(cont.guard){let g=document.querySelector('.guard');if(g)g.textContent=cont.guard;}
-  if(cont.announce){let d=document.createElement('div');d.textContent='📢 '+cont.announce;d.style.cssText='background:#f5c542;color:#111;padding:12px;text-align:center;font-weight:bold';document.body.prepend(d);}
-  if(logo){document.querySelectorAll('img').forEach(img=>{if(img.src.includes('logo'))img.src=logo;});}
-  if(s.signup==='off'){let b=document.querySelector('[onclick="elyseSignup()"]');if(b){b.disabled=true;b.textContent='YIYANDIKISHE — BIFUNZE';b.style.opacity='0.5';}}
-  if(s.guard==='off'){let g=document.querySelector('.guard');if(g)g.style.display='none';}
-})();
-</script>
-  <style>
-#elyseWrap{display:flex;gap:10px;align-items:flex-start}
-#elyseSide{width:150px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
-#elyseSide button{padding:12px 8px;border-radius:12px;border:1px solid #222;background:#111c33;color:#fff;cursor:pointer;text-align:left;font-weight:bold}
-#elyseSide button.on{background:#f5c542;color:#111}
-#elyseSide button small{display:block;font-weight:normal;color:#aaa;font-size:11px}
-#elyseSide button.on small{color:#333}
-#elyseMain{flex:1;background:#111c33;border-radius:16px;padding:14px;min-height:280px}
-#elyseMain h3{color:#f5c542;margin:0 0 8px}
-.subs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.subs button{background:#0b1220;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:20px;cursor:pointer}
-.subs button:hover{border-color:#f5c542}
-.echat{background:#0b1220;border-radius:10px;padding:10px;height:200px;overflow-y:auto;margin:8px 0}
-.echat p{margin:6px 0}
-.ein{display:flex;gap:6px}
-.ein input{flex:1;padding:11px;border-radius:8px;border:0}
-.ein button{background:#f5c542;border:0;border-radius:8px;padding:11px 14px;font-weight:bold}
-@media(max-width:600px){#elyseSide{width:92px}#elyseSide button{font-size:12px;padding:10px 6px}}
-</style>
-<div id="elyseWrap"><div id="elyseSide"></div><div id="elyseMain"></div></div>
-<script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ELYSE GLOBAL CORE</title><style>body{background:#0b1220;color:#fff;font-family:sans-serif;margin:0;padding:15px}header{text-align:center}h1{color:#f5c542;margin:8px 0}.guard{color:#22c55e;font-weight:bold}button{padding:10px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:3px}#elyseWrap{display:flex;gap:10px;align-items:flex-start;margin-top:15px}#elyseSide{width:150px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}#elyseSide button{padding:12px 8px;border-radius:12px;border:1px solid #222;background:#111c33;color:#fff;cursor:pointer;text-align:left}#elyseSide button.on{background:#f5c542;color:#111}#elyseSide button small{display:block;color:#aaa;font-size:11px}#elyseSide button.on small{color:#333}#elyseMain{flex:1;background:#111c33;border-radius:16px;padding:14px;min-height:300px}#elyseMain h3{color:#f5c542;margin:0 0 8px}.subs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.subs button{background:#0b1220;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:20px}.echat{background:#0b1220;border-radius:10px;padding:10px;height:220px;overflow-y:auto;margin:8px 0}.echat p{margin:6px 0}.ein{display:flex;gap:6px}.ein input{flex:1;padding:11px;border-radius:8px;border:0}.ein button{background:#f5c542}#elysePets{position:relative;height:34px;overflow:hidden;font-size:22px}#elysePets span{position:absolute;bottom:0;animation:elyseJump 1.2s ease-in-out infinite}#elysePets span:nth-child(1){left:8px}#elysePets span:nth-child(2){left:48px;animation-delay:.3s;font-size:18px}#elysePets span:nth-child(3){left:84px;animation-delay:.6s}#elysePets span:nth-child(4){left:120px;animation-delay:.9s;font-size:18px}@keyframes elyseJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) rotate(8deg)}}#elysePets.hide{opacity:0;height:0;transition:.3s}.lang{display:flex;gap:6px;justify-content:center;margin-top:10px}.lang button{background:#1e2a4a;color:#fff}.lang button.on{background:#f5c542;color:#111}@media(max-width:600px){#elyseSide{width:92px}#elyseSide button{font-size:12px}}</style></head><body><header><div style="display:flex;justify-content:center"><div id="logo" style="width:130px;height:130px;border-radius:50%;overflow:hidden;border:3px solid #f5c542;box-shadow:0 0 30px #f5c542;cursor:pointer;animation:spin 12s linear infinite"><img id="logoImg" src="logo.jpg" style="width:100%;height:100%;object-fit:cover;transform:scale(1.55)"></div></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style><h1 id="mainTitle">ELYSE GLOBAL CORE</h1><p id="mainSub">System nshya ya Kigali — Iyobora kugeza ku munota wa nyuma</p><div class="guard">🛡️ Guardians bariho 24/7 — System irinzwe</div><div style="margin-top:12px"><button onclick="elyseSignup()" style="background:#22c55e;color:#fff">YIYANDIKISHE</button><button onclick="elyseLogin()" style="background:#2563eb;color:#fff">INJIRA</button><button onclick="elyseLogout()" style="background:#fff">SOHOKA</button><button onclick="location.href='admin.html'" style="background:#f5c542">🔐 ADMIN</button></div><div id="userBar" style="margin-top:10px;color:#f5c542;font-weight:bold"></div><div class="lang"><button onclick="setLang('rw',this)" class="on">🇷🇼 Kinyarwanda</button><button onclick="setLang('en',this)">🇬🇧 English</button><button onclick="setLang('fr',this)">🇫🇷 Français</button><button onclick="setLang('sw',this)">🇹🇿 Kiswahili</button></div></header><div id="elyseWrap"><div id="elyseSide"></div><div id="elyseMain"></div></div><p style="text-align:center;color:#888;font-size:12px">💎 ELYSE GLOBAL CORE — Yubatswe i Kigali, Rwanda — <a href="admin.html" style="color:#f5c542">Admin</a></p><script src="elyse-engine.js"></script><script src="auth.js"></script><script>
+// SETTINGS + CONTENT KUVA MURI ADMIN
+(function(){let cont=JSON.parse(localStorage.getItem('elyse_content')||'{}');let s=JSON.parse(localStorage.getItem('elyse_settings')||'{}');let logo=localStorage.getItem('elyse_logo');if(s.maint==='on'){document.body.innerHTML='<div style="text-align:center;padding:60px 20px"><h1 style="color:#f5c542">💎 ELYSE GLOBAL CORE</h1><h2>🔧 Maintenance</h2><p>System irimo gukosorwa.</p><a href="admin.html" style="color:#f5c542">Admin</a></div>';return;}if(cont.title)document.getElementById('mainTitle').textContent=cont.title;if(cont.sub)document.getElementById('mainSub').textContent=cont.sub;if(cont.guard)document.querySelector('.guard').textContent=cont.guard;if(cont.announce){let d=document.createElement('div');d.textContent='📢 '+cont.announce;d.style.cssText='background:#f5c542;color:#111;padding:12px;text-align:center;font-weight:bold';document.body.prepend(d);}if(logo)document.getElementById('logoImg').src=logo;let u=window.elyseCurrent?elyseCurrent():null;if(u)document.getElementById('userBar').textContent='👋 Murakaza neza, '+u.name;if(s.signup==='off'){let b=document.querySelector('[onclick="elyseSignup()"]');if(b){b.disabled=true;b.textContent='YIYANDIKISHE — BIFUNZE';}}})();
+// AI — INDIMI 4 + KWIGA
+let ELYSE_LANG='rw';
+function setLang(l,btn){ELYSE_LANG=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');elyseRender();}
 let ELYSE_DATA=[
-{id:'kubaka',icon:'🏗️',name:'Kubaka',desc:'Website / App',subs:['Website','App','Logo','Domaine','Davis'],intro:'Ndi Agent yo Kubaka. Hitamo kimwe hejuru cyangwa andika icyo ushaka kubaka.'},
-{id:'ubucuruzi',icon:'💰',name:'Ubucuruzi',desc:'Hotel / Ishuri',subs:['Hotel','Ishuri','Iduka','Plan','Abakiriya'],intro:'Ndi Agent y\'Ubucuruzi. Hitamo: Hotel, Ishuri, Iduka.'},
-{id:'ubuzima',icon:'🏥',name:'Ubuzima',desc:'Inama',subs:['Inama','Rendez-vous','Pharmacie','Ibyihutirwa'],intro:'Ndi Agent y\'Ubuzima. Mbwira ikibazo muri rusange. Ibyihutirwa: 912.'},
-{id:'imibereho',icon:'🏠',name:'Imibereho',desc:'Buri munsi',subs:['Amafaranga','Ingendo','Akazi','Ibiryo'],intro:'Ndi Agent y\'Imibereho. Hitamo icyo ukeneye buri munsi.'}
+{id:'kubaka',icon:'🏗️',name:'Kubaka',desc:'Website / App',subs:['Website','App','Logo','Domaine','Davis'],intro:{rw:'Ndi Agent yo Kubaka. Hitamo kimwe cyangwa andika icyo ushaka kubaka.',en:'I am Building Agent. Choose one or tell me what to build.',fr:'Je suis Agent Construction. Choisissez ou dites-moi quoi construire.',sw:'Mimi ni Wakala wa Kujenga. Chagua au niambie nini cha kujenga.'}},
+{id:'ubucuruzi',icon:'💰',name:'Ubucuruzi',desc:'Hotel / Ishuri',subs:['Hotel','Ishuri','Iduka','Plan','Abakiriya'],intro:{rw:'Ndi Agent y\'Ubucuruzi. Hitamo: Hotel, Ishuri, Iduka.',en:'I am Business Agent. Choose: Hotel, School, Shop.',fr:'Je suis Agent Business. Choisissez: Hôtel, École, Boutique.',sw:'Mimi ni Wakala wa Biashara. Chagua: Hoteli, Shule, Duka.'}},
+{id:'ubuzima',icon:'🏥',name:'Ubuzima',desc:'Inama',subs:['Inama','Rendez-vous','Pharmacie','Ibyihutirwa'],intro:{rw:'Ndi Agent y\'Ubuzima. Mbwira ikibazo. Ibyihutirwa: 912.',en:'I am Health Agent. Tell me the issue. Emergency: 912.',fr:'Je suis Agent Santé. Dites-moi le problème. Urgence: 912.',sw:'Mimi ni Wakala wa Afya. Niambie tatizo. Dharura: 912.'}},
+{id:'imibereho',icon:'🏠',name:'Imibereho',desc:'Buri munsi',subs:['Amafaranga','Ingendo','Akazi','Ibiryo'],intro:{rw:'Ndi Agent y\'Imibereho. Hitamo icyo ukeneye buri munsi.',en:'I am Life Agent. Choose what you need daily.',fr:'Je suis Agent Vie. Choisissez ce dont vous avez besoin.',sw:'Mimi ni Wakala wa Maisha. Chagua unachohitaji kila siku.'}}
 ];
 let ELYSE_CURRENT='kubaka';
 function elyseRender(){
-  let side=document.getElementById('elyseSide');let main=document.getElementById('elyseMain');
+  let side=document.getElementById('elyseSide');let main=document.getElementById('elyseMain');if(!side)return;
   side.innerHTML=ELYSE_DATA.map(a=>'<button class="'+(a.id===ELYSE_CURRENT?'on':'')+'" onclick="ELYSE_CURRENT=\''+a.id+'\';elyseRender()">'+a.icon+' '+a.name+'<small>'+a.desc+'</small></button>').join('')+'<button onclick="elyseMore()">⋯ More<small>Menu / Ubufasha</small></button>';
   let a=ELYSE_DATA.find(x=>x.id===ELYSE_CURRENT);
-  main.innerHTML='<h3>'+a.icon+' '+a.name+'</h3><p style="color:#ccc">'+a.intro+'</p><div class="subs">'+a.subs.map(s=>'<button onclick="elyseFill(\''+s+'\')">'+s+'</button>').join('')+'</div><div class="echat" id="elyseChat"><p><b>💎 Elyse:</b> '+a.intro+'</p></div><div class="ein"><input id="elyseInp" placeholder="Andika hano..."><button onclick="elyseSend()">Ohereza</button></div>';
-  let inp=document.getElementById('elyseInp'); if(inp) inp.addEventListener('keydown',e=>{if(e.key==='Enter')elyseSend();});
+  main.innerHTML='<h3>'+a.icon+' '+a.name+'</h3><p style="color:#ccc">'+a.intro[ELYSE_LANG]+'</p><div class="subs">'+a.subs.map(s=>'<button onclick="elyseFill(\''+s+'\')">'+s+'</button>').join('')+'</div><div class="echat" id="elyseChat"><p><b>💎 Elyse:</b> '+a.intro[ELYSE_LANG]+'</p></div><div id="elysePets"><span>🐱</span><span>🐦</span><span>🐱</span><span>🐦</span><small style="position:absolute;right:4px;bottom:6px;font-size:11px;color:#aaa">Udusimba turakina... wandika tugende 😄</small></div><div class="ein"><input id="elyseInp" placeholder="Andika hano..."><button onclick="elyseSend()">Ohereza</button></div><p style="font-size:11px;color:#888">💡 Kwigisha Elyse: Andika <b>igisha: ikibazo = igisubizo</b> — Elyse azabyibuka.</p>';
+  let inp=document.getElementById('elyseInp');if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter')elyseSend();});inp.addEventListener('focus',function(){let p=document.getElementById('elysePets');if(p)p.classList.add('hide');});inp.addEventListener('input',function(){let p=document.getElementById('elysePets');if(p)p.classList.add('hide');});inp.addEventListener('blur',function(){if(!inp.value){let p=document.getElementById('elysePets');if(p)p.classList.remove('hide');}});elyseType();}
 }
 function elyseFill(t){let i=document.getElementById('elyseInp');i.value=t+' — ';i.focus();}
-function elyseSend(){let i=document.getElementById('elyseInp');let txt=i.value.trim();if(!txt)return;let chat=document.getElementById('elyseChat');chat.innerHTML+='<p><b>👤 Wowe:</b> '+txt+'</p>';let low=txt.toLowerCase();let ans='Ndagufasha kuri "'+txt+'". Mbwira birambuye: ubunini, aho uri, na budget yawe ngukorere plan.';if(low.includes('muraho')||low.includes('bite'))ans='👋 Muraho neza! Ndi hano. Hitamo kimwe hejuru cyangwa andika icyo ukeneye.';if(low.includes('biciro')||low.includes('amafaranga'))ans='💰 Website nto: 50,000 RWF+, Website nini: 200,000 RWF+. Mbwira ushaka iki ngukorere devis.';if(low.includes('hotel'))ans='🏨 Hotel: Booking, menu, abakozi. Ubishaka i Kigali he?';if(low.includes('ishuri'))ans='📚 Ishuri: Kwandikisha, amasomo, itumanaho n\'ababyeyi.';if(low.includes('912')||low.includes('ihutirwa'))ans='🚨 Ibyihutirwa: Hamagara 912 ako kanya.';chat.innerHTML+='<p><b>💎 Elyse:</b> '+ans+'</p>';i.value='';chat.scrollTop=chat.scrollHeight;}
-function elyseMore(){let m=prompt('More Menu:\n1 = WhatsApp\n2 = Admin\n3 = Ubufasha\n4 = Subira kuri Site\nAndika 1, 2, 3 cyangwa 4');if(m==='1')location.href='https://wa.me/250788000000';if(m==='2')location.href='admin.html';if(m==='3')alert('Ubufasha: Hitamo Agent ku ruhande, hitamo icyiciro, andika ikibazo, kanda Ohereza.');}
-document.addEventListener('DOMContentLoaded',function(){
-  let old=[...document.querySelectorAll('.agent,.card')].filter(c=>/Kubaka|Ubucuruzi|Ubuzima|Imibereho/.test(c.textContent));
-  old.forEach(c=>c.style.display='none');
-  elyseRender();
-});
-</script>
-</body>
-</html>
+function elyseBrain(txt){
+  let brain=JSON.parse(localStorage.getItem('elyse_brain')||'{}');
+  let low=txt.toLowerCase();
+  for(let k in brain){if(low.includes(k.toLowerCase())) return brain[k];}
+  if(low.includes('muraho')||low.includes('bite')||low.includes('hello')||low.includes('bonjour')||low.includes('habari')) return {rw:'👋 Muraho neza! Ndi hano kugufasha. Hitamo Agent ku ruhande, hitamo icyiciro, andika ikibazo.',en:'👋 Hello! I am here to help. Choose an Agent, choose a category, ask your question.',fr:'👋 Bonjour! Je suis là pour vous aider. Choisissez un Agent.',sw:'👋 Habari! Niko hapa kukusaidia. Chagua Wakala.'}[ELYSE_LANG];
+  if(low.includes('biciro')||low.includes('price')||low.includes('prix')||low.includes('bei')||low.includes('amafaranga')) return {rw:'💰 Website nto: 50,000 RWF+, Website nini: 200,000 RWF+. Mbwira ushaka iki ngukorere devis.',en:'💰 Small website: 50,000 RWF+, Big website: 200,000 RWF+. Tell me what you want.',fr:'💰 Petit site: 50,000 RWF+, Grand site: 200,000 RWF+. Dites-moi ce que vous voulez.',sw:'💰 Tovuti ndogo: 50,000 RWF+, Tovuti kubwa: 200,000 RWF+. Niambie unachotaka.'}[ELYSE_LANG];
+  if(low.includes('hotel')) return {rw:'🏨 Hotel: Booking, menu, abakozi. Ubishaka i Kigali he?',en:'🏨 Hotel: Booking, menu, staff. Where in Kigali?',fr:'🏨 Hôtel: Réservation, menu, personnel. Où à Kigali?',sw:'🏨 Hoteli: Booking, menyu, wafanyakazi. Wapi Kigali?'}[ELYSE_LANG];
+  if(low.includes('ishuri')||low.includes('school')||low.includes('ecole')||low.includes('shule')) return {rw:'📚 Ishuri: Kwandikisha, amasomo, itumanaho n\'ababyeyi.',en:'📚 School: Registration, lessons, parent communication.',fr:'📚 École: Inscription, cours, communication parents.',sw:'📚 Shule: Usajili, masomo, mawasiliano na wazazi.'}[ELYSE_LANG];
+  if(low.includes('912')||low.includes('ihutirwa')||low.includes('emergency')||low.includes('urgence')||low.includes('dharura')) return '🚨 Ibyihutirwa / Emergency / Urgence / Dharura: Hamagara / Call 912 ako kanya.';
+  return {rw:'Ndagufasha kuri "'+txt+'". Mbwira birambuye: ubunini, aho uri, na budget yawe ngukorere plan.',en:'I help you with "'+txt+'". Tell me details: size, location, budget.',fr:'Je vous aide pour "'+txt+'". Dites-moi les détails: taille, lieu, budget.',sw:'Nakusaidia na "'+txt+'". Niambie maelezo: ukubwa, mahali, bajeti.'}[ELYSE_LANG];
+}
+function elyseSend(){
+  let i=document.getElementById('elyseInp');let txt=i.value.trim();if(!txt)return;let chat=document.getElementById('elyseChat');
+  chat.innerHTML+='<p><b>👤 Wowe:</b> '+txt+'</p>';
+  if(txt.toLowerCase().startsWith('igisha:')){
+    let parts=txt.substring(7).split('=');if(parts.length>=2){let brain=JSON.parse(localStorage.getItem('elyse_brain')||'{}');brain[parts[0].trim()]=parts[1].trim();localStorage.setItem('elyse_brain',JSON.stringify(brain));chat.innerHTML+='<p><b>💎 Elyse:</b> ✅ Nabyize! Igihe uzabaza "'+parts[0].trim()+'" nzagusubiza "'+parts[1].trim()+'"</p>';}
+    else chat.innerHTML+='<p><b>💎 Elyse:</b> Andika gutya: igisha: ikibazo = igisubizo</p>';
+  } else {
+    chat.innerHTML+='<p><b>💎 Elyse:</b> '+elyseBrain(txt)+'</p>';
+  }
+  i.value='';chat.scrollTop=chat.scrollHeight;let p=document.getElementById('elysePets');if(p)p.classList.remove('hide');
+}
+function elyseMore(){let m=prompt('⋯ MORE MENU\n\n1 = 👤 Ibyerekeye Elyse\n2 = 🔐 Admin\n3 = 💬 WhatsApp\n4 = ❓ Ubufasha\n\nAndika 1, 2, 3 cyangwa 4');if(m==='1')alert('💎 ELYSE GLOBAL CORE\n\nSystem nshya ya Kigali — Iyobora kugeza ku munota wa nyuma.\nYubatswe i Kigali, Rwanda.');if(m==='2')location.href='admin.html';if(m==='3')location.href='https://wa.me/250788000000?text=Muraho%20Elyse';if(m==='4')alert('Ubufasha: Hitamo Agent → Hitamo icyiciro → Andika ikibazo → Ohereza. Kwigisha: igisha: ikibazo = igisubizo');}
+let ELYSE_PROMPTS=['Murakaza neza kuri Elyse... Mbwira icyo ushaka...','Nshaka website ya hotel...','I want a website...','Je veux un site...','Nataka tovuti...'];
+let ELYSE_PI=0,ELYSE_CI=0,ELYSE_DEL=false;
+function elyseType(){let inp=document.getElementById('elyseInp');if(!inp){setTimeout(elyseType,500);return;}if(document.activeElement===inp){inp.placeholder='Andika hano...';setTimeout(elyseType,1000);return;}let full=ELYSE_PROMPTS[ELYSE_PI];if(!ELYSE_DEL){ELYSE_CI++;if(ELYSE_CI>=full.length){ELYSE_DEL=true;setTimeout(elyseType,1500);inp.placeholder=full;return;}}else{ELYSE_CI--;if(ELYSE_CI<=0){ELYSE_DEL=false;ELYSE_PI=(ELYSE_PI+1)%ELYSE_PROMPTS.length;}}inp.placeholder=full.substring(0,ELYSE_CI)+'|';setTimeout(elyseType,ELYSE_DEL?20:55);}
+document.addEventListener('DOMContentLoaded',function(){elyseRender();});
+</script></body></html>
