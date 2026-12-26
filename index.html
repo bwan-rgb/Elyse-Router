@@ -46,4 +46,31 @@ let ELYSE_PROMPTS=['Murakaza neza kuri Elyse... Mbwira icyo ushaka...','Nshaka w
 let ELYSE_PI=0,ELYSE_CI=0,ELYSE_DEL=false;
 function elyseType(){let inp=document.getElementById('elyseInp');if(!inp){setTimeout(elyseType,500);return;}if(document.activeElement===inp){inp.placeholder='Andika hano...';setTimeout(elyseType,1000);return;}let full=ELYSE_PROMPTS[ELYSE_PI];if(!ELYSE_DEL){ELYSE_CI++;if(ELYSE_CI>=full.length){ELYSE_DEL=true;setTimeout(elyseType,1500);inp.placeholder=full;return;}}else{ELYSE_CI--;if(ELYSE_CI<=0){ELYSE_DEL=false;ELYSE_PI=(ELYSE_PI+1)%ELYSE_PROMPTS.length;}}inp.placeholder=full.substring(0,ELYSE_CI)+'|';setTimeout(elyseType,ELYSE_DEL?20:55);}
 document.addEventListener('DOMContentLoaded',function(){elyseRender();});
+</script>
+</body>
+// BYOSE RIMWE: URURIMI + IJWI + IFOTO + GUSHIMIRA
+let _b=elyseBrain;
+elyseBrain=function(txt){
+  let low=txt.toLowerCase(),target=null,content='';
+  if(/shyira mu cyongereza|translate to english/.test(low)){target='en';content=txt.split(':')[1]||'';}
+  if(/shyira mu igifaransa|translate to french/.test(low)){target='fr';content=txt.split(':')[1]||'';}
+  if(/shyira mu kiswahili|translate to swahili/.test(low)){target='sw';content=txt.split(':')[1]||'';}
+  if(target){let d={'muraho':{en:'Hello',fr:'Bonjour',sw:'Habari'},'murakoze':{en:'Thank you',fr:'Merci',sw:'Asante'},'biciro':{en:'Price',fr:'Prix',sw:'Bei'}};let k=content.trim().toLowerCase();return d[k]?'🔁 "'+content.trim()+'" = '+d[k][target]+' 👏':'🔁 Andika ijambo rimwe: muraho, murakoze, biciro 😄';}
+  let t=' '+low+' ';
+  if(/\b(hello|please|thanks|how|what|want|need)\b/.test(t))ELYSE_LANG='en';
+  else if(/\b(bonjour|merci|comment|veux|besoin)\b/.test(t))ELYSE_LANG='fr';
+  else if(/\b(habari|asante|nataka|nahitaji)\b/.test(t))ELYSE_LANG='sw';
+  else if(/\b(muraho|murakoze|nshaka|bite)\b/.test(t))ELYSE_LANG='rw';
+  document.querySelectorAll('.lang button').forEach(function(b,i){b.classList.toggle('on',['rw','en','fr','sw'][i]===ELYSE_LANG);});
+  if(/murakoze|asante|merci|thank/.test(low))return '❤️ Murakoze cyane! Nshimishijwe no kugufasha! 😍🎉';
+  let ans=_b(txt);
+  let praises={rw:'Wow! Ikibazo cyiza cyane! 👏😍<br>',en:'Wow! Great question! 👏😍<br>',fr:'Wow! Excellente question! 👏😍<br>',sw:'Wow! Swali zuri sana! 👏😍<br>'};
+  if(txt.length>15||txt.includes('?'))ans=praises[ELYSE_LANG]+ans+' 🎉';
+  return ans+' 😄';
+};
+function elyseSpeak(text){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g,'').replace(/[^a-zA-Z0-9À-ÿ ,.!?']/g,' '));u.lang={rw:'rw-RW',en:'en-US',fr:'fr-FR',sw:'sw-KE'}[ELYSE_LANG];speechSynthesis.speak(u);}catch(e){}}
+let _s=elyseSend;elyseSend=function(){_s();setTimeout(function(){let c=document.getElementById('elyseChat');let l=c?c.querySelector('p:last-child'):null;if(l)elyseSpeak(l.textContent);},300);};
+function elyseMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Koresha Chrome kuri Android kugira ijwi rikore 🎤');return;}let r=new SR();r.lang={rw:'rw-RW',en:'en-US',fr:'fr-FR',sw:'sw-KE'}[ELYSE_LANG];r.onresult=function(e){document.getElementById('elyseInp').value=e.results[0][0].transcript;elyseSend();};r.start();alert('🎤 Vuga ubu...');}
+function elysePhotoSend(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let c=document.getElementById('elyseChat');c.innerHTML+='<p><b>👤 Wowe:</b><br><img src="'+ev.target.result+'" style="max-width:180px;border-radius:10px"></p><p><b>💎 Elyse:</b> 📷 Nibonye ifoto yawe — Imeze neza! 😍 Mbwira icyo ushaka: Logo? Website?</p>';c.scrollTop=c.scrollHeight;elyseSpeak('Nibonye ifoto yawe, imeze neza');};r.readAsDataURL(f);}
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){let ein=document.querySelector('.ein');if(!ein)return;let mic=document.createElement('button');mic.textContent='🎤';mic.style.background='#22c55e';mic.style.color='#fff';mic.onclick=elyseMic;let cam=document.createElement('button');cam.textContent='📷';cam.style.background='#2563eb';cam.style.color='#fff';let file=document.createElement('input');file.type='file';file.accept='image/*';file.style.display='none';file.onchange=elysePhotoSend;cam.onclick=function(){file.click();};ein.appendChild(mic);ein.appendChild(cam);ein.appendChild(file);},600);});
 </script></body></html>
