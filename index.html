@@ -73,4 +73,24 @@ let _s=elyseSend;elyseSend=function(){_s();setTimeout(function(){let c=document.
 function elyseMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Koresha Chrome kuri Android kugira ijwi rikore 🎤');return;}let r=new SR();r.lang={rw:'rw-RW',en:'en-US',fr:'fr-FR',sw:'sw-KE'}[ELYSE_LANG];r.onresult=function(e){document.getElementById('elyseInp').value=e.results[0][0].transcript;elyseSend();};r.start();alert('🎤 Vuga ubu...');}
 function elysePhotoSend(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let c=document.getElementById('elyseChat');c.innerHTML+='<p><b>👤 Wowe:</b><br><img src="'+ev.target.result+'" style="max-width:180px;border-radius:10px"></p><p><b>💎 Elyse:</b> 📷 Nibonye ifoto yawe — Imeze neza! 😍 Mbwira icyo ushaka: Logo? Website?</p>';c.scrollTop=c.scrollHeight;elyseSpeak('Nibonye ifoto yawe, imeze neza');};r.readAsDataURL(f);}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){let ein=document.querySelector('.ein');if(!ein)return;let mic=document.createElement('button');mic.textContent='🎤';mic.style.background='#22c55e';mic.style.color='#fff';mic.onclick=elyseMic;let cam=document.createElement('button');cam.textContent='📷';cam.style.background='#2563eb';cam.style.color='#fff';let file=document.createElement('input');file.type='file';file.accept='image/*';file.style.display='none';file.onchange=elysePhotoSend;cam.onclick=function(){file.click();};ein.appendChild(mic);ein.appendChild(cam);ein.appendChild(file);},600);});
+</script><script>
+// GUHUZA MU GICE KIMWE — NTA BISUBIRAMO
+elyseRender=function(){
+  let side=document.getElementById('elyseSide'),main=document.getElementById('elyseMain');if(!side)return;
+  side.innerHTML=ELYSE_DATA.map(a=>'<button class="'+(a.id===ELYSE_CURRENT?'on':'')+'" onclick="ELYSE_CURRENT=\''+a.id+'\';elyseRender()">'+a.icon+' '+a.name+'<small>'+a.desc+'</small></button>').join('')+'<button onclick="elyseMore()">⋯ More<small>Menu / Ubufasha</small></button>';
+  let a=ELYSE_DATA.find(x=>x.id===ELYSE_CURRENT);
+  main.innerHTML='<h3>'+a.icon+' '+a.name+'</h3>'
+  +'<div class="subs">'+a.subs.map(s=>'<button onclick="elyseFill(\''+s+'\')">'+s+'</button>').join('')+'</div>'
+  +'<div class="echat" id="elyseChat" style="height:320px"><p><b>💎 Elyse:</b> '+a.intro[ELYSE_LANG]+' 😄</p></div>'
+  +'<div id="elysePets"><span>🐱</span><span>🐦</span><span>🐱</span><span>🐦</span><small style="position:absolute;right:4px;bottom:6px;font-size:11px;color:#aaa">Udusimba turakina... wandika tugende 😄</small></div>'
+  +'<div class="ein"><input id="elyseInp" placeholder="Andika hano..."><button onclick="elyseSend()">Ohereza</button><button onclick="elyseMic()" style="background:#22c55e;color:#fff">🎤</button><button onclick="document.getElementById(\'elysePhotoInp\').click()" style="background:#2563eb;color:#fff">📷</button><input id="elysePhotoInp" type="file" accept="image/*" style="display:none" onchange="elysePhotoSend(event)"></div>'
+  +'<p style="font-size:11px;color:#888">💡 Kwigisha: <b>igisha: ikibazo = igisubizo</b> • 🎤 Vuga • 📷 Ifoto</p>';
+  let inp=document.getElementById('elyseInp');
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')elyseSend();});
+  inp.addEventListener('focus',function(){document.getElementById('elysePets').classList.add('hide');});
+  inp.addEventListener('input',function(){document.getElementById('elysePets').classList.add('hide');});
+  inp.addEventListener('blur',function(){if(!inp.value)document.getElementById('elysePets').classList.remove('hide');});
+  elyseType();
+};
+document.addEventListener('DOMContentLoaded',function(){setTimeout(elyseRender,100);});
 </script></body></html>
